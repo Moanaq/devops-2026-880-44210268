@@ -1,0 +1,81 @@
+---
+marp: true
+theme: default
+paginate: true
+header: "03659331-66: Public Cloud & Google Cloud Run"
+footer: "วท.บ. วิทยาการและเทคโนโลยีดิจิทัล | มหาวิทยาลัยเกษตรศาสตร์ ศรีราชา"
+style: |
+  section {
+    font-family: 'Sarabun', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 24px;
+    padding: 40px;
+  }
+  h1 {
+    color: #1a73e8;
+  }
+  h2 {
+    color: #202124;
+    border-bottom: 2px solid #1a73e8;
+    padding-bottom: 8px;
+  }
+  footer {
+    font-size: 14px;
+    color: #5f6368;
+  }
+  header {
+    font-size: 14px;
+    color: #5f6368;
+  }
+  code {
+    background-color: #f1f3f4;
+    color: #c5221f;
+  }
+---
+
+<!-- _class: lead -->
+# 03659331-66: Public Cloud & Google Cloud Run
+### พื้นฐานคลาวด์สาธารณะ และการส่งมอบด้วย Serverless Container
+**สัปดาห์ที่ 08**
+
+ผู้สอน: **อ.บุญชู จิตนุพงศ์**
+ภาควิชาวิทยาการคอมพิวเตอร์และสารสนเทศ คณะวิทยาศาสตร์ ศรีราชา มหาวิทยาลัยเกษตรศาสตร์
+
+---
+
+## Agenda วันนี้
+1. ทำไม DevOps ยุคใหม่จึงผูกพันกับ Public Cloud
+2. โมเดลบริการบน Cloud: IaaS vs PaaS vs CaaS vs Serverless
+3. แนะนำ Google Cloud Platform (GCP)
+4. เจาะลึก Google Cloud Run: Serverless Container
+5. การจัดการ Image บน Google Artifact Registry
+6. การควบคุมค่าใช้จ่ายและการตั้งค่า Budget Alert
+---
+
+## Cloud Service Models
+* **IaaS (Infrastructure as a Service):** เช่น Google Compute Engine
+  - ได้ VM เปล่ามา ต้องลง OS, Patch ความปลอดภัย, และตั้ง Web Server เอง
+* **CaaS (Container as a Service / K8s):** เช่น GKE
+  - ดูแลคลัสเตอร์ มีความยืดหยุ่นสูงแต่ความซับซ้อนมาก
+* **Serverless Containers:** เช่น **Google Cloud Run**
+  - โยน Docker Image ขึ้นไป Cloud จัดการ Infrastructure, Scaling, Load Balancing, และ HTTPS ให้ 100%!
+---
+
+## ทำไม Google Cloud Run ถึงเหมาะกับ DevOps?
+1. **Scale to Zero (0 Instances):** เมื่อไม่มีผู้ใช้งาน จะปิด Container อัตโนมัติ **ไม่เสียค่าใช้จ่ายแม้แต่สตางค์เดียว!**
+2. **Auto-scaling:** เมื่อมี Traffic ทะลักเข้ามา จะขยายจำนวน Container รองรับอัตโนมัติในเสี้ยววินาที
+3. **Automatic HTTPS:** ได้ Domain พร้อมใบรับรอง SSL/TLS ทันทีโดยไม่ต้องตั้งค่า Nginx/Certbot
+4. **Pay-per-use:** คิดค่าบริการตามระยะเวลาที่ CPU และ Memory ประมวลผลจริงในระดับมิลลิวินาที
+---
+
+## การเชื่อมต่อ Google Cloud SDK CLI (`gcloud`)
+```bash
+# 1. เข้าสู่ระบบ
+gcloud auth login
+
+# 2. ผูกกับโปรเจกต์
+gcloud config set project my-devops-project-123
+gcloud config set run/region asia-southeast1
+
+# 3. สั่ง Deploy อิมเมจขึ้น Cloud Run
+gcloud run deploy my-api   --image asia-southeast1-docker.pkg.dev/my-project/my-repo/my-api:v1   --platform managed   --allow-unauthenticated   --port 8080
+```
