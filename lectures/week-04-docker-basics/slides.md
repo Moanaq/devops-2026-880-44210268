@@ -51,6 +51,28 @@ style: |
 6. การจัดการ Container Lifecycle (Build, Run, Inspect, Exec)
 ---
 
+<<<<<<< HEAD
+=======
+## พื้นฐานที่ควรรู้ก่อนเริ่ม (10-15 นาที): OS, Process และ Port
+* **OS Kernel & Process:** Kernel คือผู้ดูแลทรัพยากรเครื่อง ส่วน Process คือโปรแกรมที่กำลังเปิดทำงานอยู่
+* **Localhost & Port:** `localhost` คือเครื่องของเราเอง ส่วน `Port` คือหมายเลขประตูบริการของแต่ละโปรแกรม
+* **ทำไมต้อง `--host 0.0.0.0`:** เพื่อให้เว็บเซิร์ฟเวอร์ใน Container เปิดรับการเชื่อมต่อจากภายนอกได้
+* **Port Mapping (`-p 8000:8080`):**
+  - ฝั่งซ้าย (`8000`) = พอร์ตบนเครื่อง Windows ของเรา (Host Port)
+  - ฝั่งขวา (`8080`) = พอร์ตของโปรแกรมภายใน Container (Container Port)
+---
+
+## อุปมาหลักของ Docker ที่ควรจำ
+* **VM vs Container:**
+  - **VM** = บ้านเดี่ยว (มีระบบน้ำ-ไฟ-ที่ดินแยกของแต่ละหลัง)
+  - **Container** = ห้องชุดในคอนโด (ใช้โครงสร้างตึก/Kernel ร่วมกัน แต่แยกห้องอิสระ)
+* **Dockerfile vs Image vs Container:**
+  - **Dockerfile** = สูตรอาหาร (รายการขั้นตอนการสร้าง)
+  - **Docker Image** = กล่องอาหารแช่แข็งสำเร็จรูป (Read-only, ส่งต่อได้)
+  - **Docker Container** = อาหารที่อุ่นเสิร์ฟบนโต๊ะจริง (กำลังรันอยู่ สร้างหลายกล่องพร้อมกันได้)
+---
+
+>>>>>>> upstream/main
 ## ปัญหาโลกแตก: "บนเครื่องผมก็รันได้นะ!"
 * เครื่อง Dev ใช้ macOS, เครื่อง Tester ใช้ Windows, เซิร์ฟเวอร์ใช้ Ubuntu
 * ปัญหาความแตกต่างของ:
@@ -76,6 +98,7 @@ style: |
 * Container ไม่ต้องจำลอง OS ซ้ำ ใช้ Kernel ร่วมกัน -> ขนาดเบากว่า สตาร์ตในระดับวินาที!
 ---
 
+<<<<<<< HEAD
 ## เบื้องหลัง Linux: Namespaces & Cgroups
 * **Linux Namespaces (มุมมองสิ่งที่เห็น):**
   - **PID:** ทำให้แอปใน Container เห็นตัวเองเป็น PID 1
@@ -87,6 +110,9 @@ style: |
 ---
 
 ## เบื้องหลัง Linux: Namespaces & Cgroups
+=======
+## [ความรู้เสริม / Conceptual] เบื้องหลัง Linux: Namespaces & Cgroups
+>>>>>>> upstream/main
 * **Linux Namespaces (มุมมองสิ่งที่เห็น):**
   - **PID:** ทำให้แอปใน Container เห็นตัวเองเป็น PID 1
   - **NET:** มี IP และ Port แยกอิสระจากเครื่อง Host
@@ -122,13 +148,22 @@ CMD ["uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "8080"]
 # การสร้าง Image
 docker build -t my-app:v1 .
 
+<<<<<<< HEAD
 # การรัน Container
 docker run -d -p 8080:8080 --name app-container my-app:v1
+=======
+# การรัน Container (จับคู่พอร์ต 8000 ของเครื่องเรา เข้าพอร์ต 8080 ของ Container)
+docker run -d -p 8000:8080 --name app-container my-app:v1
+>>>>>>> upstream/main
 
 # การตรวจสอบ
 docker ps           # ดูคอนเทนเนอร์ที่กำลังรัน
 docker logs -f app  # ดู log แบบเรียลไทม์
+<<<<<<< HEAD
 docker exec -it app /bin/bash # มุดเข้าไปข้างในคอนเทนเนอร์
+=======
+docker exec -it app sh # มุดเข้าไปข้างในคอนเทนเนอร์
+>>>>>>> upstream/main
 
 # การหยุดและลบ
 docker stop app-container

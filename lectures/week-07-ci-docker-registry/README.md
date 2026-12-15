@@ -15,6 +15,34 @@
 
 ---
 
+<<<<<<< HEAD
+=======
+## พื้นฐานที่ควรรู้ก่อนเริ่ม (10 นาที)
+
+### 1. อุปมาเปรียบเทียบเพื่อให้เห็นภาพระบบ
+* **Git Repository เทียบกับ Container Registry เปรียบเสมือน "สมุดสูตรอาหารกับโกดังอาหารสำเร็จรูป":**
+  * **GitHub Repository** เหมือน **สมุดสูตรอาหารและวัตถุดิบ (Source Code)** ที่นักพัฒนาแก้ไขร่วมกัน
+  * **Container Registry (เช่น GHCR / Artifact Registry)** เหมือน **โกดังจัดเก็บอาหารแช่แข็งสำเร็จรูปพร้อมอุ่น (Docker Image)** ที่ผ่านการปรุงและทดสอบจาก CI เรียบร้อยแล้ว พร้อมติดฉลากรหัสผลิตชัดเจนเพื่อให้เซิร์ฟเวอร์ดึงไปรันได้ทันที
+* **ปัญหาของ Tag `:latest` เปรียบเสมือน "การสั่งยาโดยไม่ระบุเลขรุ่น (Lot)":** หากสั่งเพียงว่า "เอาขวดล่าสุด" เมื่อเกิดอาการแพ้ยาจะไม่สามารถย้อนกลับไปตรวจสอบหรือเรียกคืนรุ่นก่อนหน้าได้อย่างแม่นยำ
+
+### 2. เปรียบเทียบสิทธิ์การเข้าถึง: `GITHUB_TOKEN` vs Personal Access Token (PAT)
+
+| หัวข้อเปรียบเทียบ | `GITHUB_TOKEN` | Personal Access Token (PAT Classic) |
+| :--- | :--- | :--- |
+| **ผู้ใช้งานหลัก** | หุ่นยนต์ (GitHub Actions Runner) | ตัวนิสิตเอง (บนเครื่อง Windows ผ่าน `docker login`) |
+| **การสร้างและอายุการใช้งาน** | GitHub สร้างให้อัตโนมัติ และหมดอายุทันทีเมื่อ Workflow จบ | นิสิตต้องกดสร้างเองในเมนู Settings และมีอายุตามที่กำหนด |
+| **ความปลอดภัย** | สูงมาก (จำกัดสิทธิ์เฉพาะใน Workflow เช่น `packages: write`) | ต้องเก็บรักษาเป็นความลับ ห้าม Commit ขึ้น GitHub เด็ดขาด |
+
+### 3. วิธีอ่านตัวแปร Expression `${{ ... }}` ใน GitHub Actions
+* `${{ env.REGISTRY }}` — ดึงค่าตัวแปรที่ประกาศไว้ในบล็อก `env:`
+* `${{ secrets.GITHUB_TOKEN }}` — ดึงค่าความลับจากระบบ Secrets ของ GitHub
+* `${{ github.repository }}` และ `${{ github.actor }}` — ดึงชื่อ Repository (`username/repo`) และชื่อผู้ใช้ที่สั่งรัน Workflow
+* `${{ matrix.service }}` — ดึงค่าของรอบการทำงานปัจจุบันจาก `strategy.matrix`
+* `${{ steps.meta.outputs.tags }}` — ดึงผลลัพธ์ (Output) ที่ขั้นตอนชื่อ `id: meta` สร้างไว้มาส่งต่อให้ขั้นตอนถัดไป
+
+---
+
+>>>>>>> upstream/main
 ## 2. Container Registries Comparison
 
 Container Registry คือคลังจัดเก็บและแจกจ่าย OCI Container Images:
@@ -64,7 +92,14 @@ Container Registry คือคลังจัดเก็บและแจก�
 
 ---
 
+<<<<<<< HEAD
 ## 4. Docker Buildx & Multi-Platform Architecture
+=======
+## 4. Docker Buildx & Multi-Platform Architecture (ระดับแนวคิด / Conceptual / Optional)
+
+> [!NOTE]
+> หัวข้อนี้เป็นเนื้อหาระดับแนวคิด (Conceptual / Optional) เพื่อให้เข้าใจปัญหาความต่างของสถาปัตยกรรม CPU ในการทำงานจริง โดยในปฏิบัติการ Lab 07 จะเน้นการ Build บน `ubuntu-latest` (`linux/amd64`) เป็นหลัก
+>>>>>>> upstream/main
 
 ปัจจุบัน Developer มักใช้เครื่อง Apple Silicon (ชิป ARM64 เช่น M1/M2/M3) แต่เซิร์ฟเวอร์บน Cloud ส่วนใหญ่เป็นชิป Intel/AMD (x86_64 หรือ AMD64)
 

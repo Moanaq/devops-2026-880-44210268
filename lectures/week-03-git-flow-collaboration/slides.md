@@ -50,6 +50,7 @@ style: |
 5. การจัดการและแก้ไข Merge Conflicts
 ---
 
+<<<<<<< HEAD
 ## ทำไมต้องแตก Branch?
 * **ปัญหาถ้าทุกคน commit ตรงเข้า `main`:**
   - โค้ดยังไม่เสร็จแต่เพื่อนดึงไปรันแล้วพัง
@@ -57,6 +58,16 @@ style: |
 * **วัตถุประสงค์ของการใช้ Branch:**
   - แยกสภาพแวดล้อมการพัฒนาฟีเจอร์ให้อิสระ (Isolation)
   - เปิดโอกาสให้มีการตรวจสอบคุณภาพโค้ด (Quality Gate) ก่อนรวมเข้าส่วนกลาง
+=======
+## ทำไมต้องแตก Branch? (อุปมา: ต้นฉบับรายงานกับสำเนาร่าง)
+* **อุปมาเปรียบเทียบ:**
+  - `main` = **เอกสารต้นฉบับที่สมบูรณ์พร้อมส่ง** (ห้ามแก้ตรงๆ โดยไม่ตรวจ)
+  - `feature branch` = **สำเนาร่างที่แต่ละคนแยกไปทำบทของตนเอง**
+  - `Pull Request (PR)` = **ใบขออนุมัติให้เพื่อนช่วยตรวจทานก่อนรวมเข้าต้นฉบับ**
+* **วัตถุประสงค์ของการใช้ Branch:**
+  - แยกสภาพแวดล้อมการพัฒนาฟีเจอร์ให้อิสระ (Isolation)
+  - เปิดโอกาสให้มีการตรวจสอบคุณภาพโค้ด (Code Review) ก่อนรวมเข้าส่วนกลาง
+>>>>>>> upstream/main
 ---
 
 ## GitFlow vs Trunk-Based Development
@@ -76,11 +87,19 @@ style: |
 <type>(<scope>): <subject>
 
 ตัวอย่าง:
+<<<<<<< HEAD
 feat(auth): add JWT token refresh endpoint
 fix(database): resolve connection pool leak
 docs(readme): update deployment instructions
 chore(deps): bump fastapi from 0.109 to 0.110
 test(user): add unit tests for duplicate email validation
+=======
+feat(home): add contact form on landing page
+fix(login): check empty password before submit
+docs(readme): update installation steps
+chore(deps): update python package version
+test(user): add unit test for duplicate email
+>>>>>>> upstream/main
 ```
 ---
 

@@ -21,6 +21,15 @@
 
 ## ทำความเข้าใจก่อนลงมือปฏิบัติ: ทำไมต้องแยก 1 คน ต่อ 1 GCP Project?
 
+<<<<<<< HEAD
+=======
+> [!NOTE]
+> **เชื่อมโยงความรู้เดิมจากสัปดาห์ที่ 7 และพื้นฐาน PowerShell:**
+> * **Google Artifact Registry** ทำหน้าที่เหมือน **GHCR** ในสัปดาห์ที่ 7 (โกดังเก็บ Docker Image) แต่ตั้งอยู่ภายใน Google Cloud ทำให้ Cloud Run ดึง Image ไปรันได้รวดเร็วและปลอดภัย
+> * **Google Cloud Build** คือบริการ Build Docker Image บนเครื่องเซิร์ฟเวอร์ของ Google Cloud (แทนการรัน `docker build` บนเครื่อง Windows ของนิสิต)
+> * **ความต่างของตัวแปรใน PowerShell:** ตัวแปรที่ขึ้นต้นด้วย `$env:` (เช่น `$env:GCP_PROJECT_ID`) คือ Environment Variable ที่โปรแกรมลูกอย่าง `gcloud` มองเห็นได้ ส่วนตัวแปรที่ไม่มี `$env:` (เช่น `$SERVICE_URL`) คือตัวแปรทั่วไปที่ใช้เก็บค่าชั่วคราวภายในหน้าต่าง PowerShell ปัจจุบันเท่านั้น
+
+>>>>>>> upstream/main
 ในสถาปัตยกรรมคลาวด์ระดับองค์กร การนำแอปพลิเคชันหรือทีมงานหลายทีมมาแชร์ GCP Project เดียวกันโดยไม่วางแผน จะก่อให้เกิดปัญหาตามมามากมาย:
 1. **การตั้งชื่อทรัพยากรชนกัน (Resource Name Collision):** ทรัพยากรอย่าง Container Registry และ Cloud Run Service จะมีชื่อซ้ำกันภายใน Project เดียวไม่ได้ หากนิสิตหลายคนสั่ง deploy ชื่อเดียวกัน โค้ดจะถูกเขียนทับ (Overwrite) ทันที
 2. **ขอบเขตความปลอดภัยและสิทธิ์ (IAM Boundaries):** การแยก Project ชัดเจนช่วยให้นิสิตมีสิทธิ์ระดับ Owner ในพื้นที่ของตนเองได้อย่างปลอดภัย โดยไม่มีความเสี่ยงที่เพื่อนร่วมชั้นจะเผลอไปแก้ไขหรือลบทรัพยากรของผู้อื่น
@@ -70,9 +79,19 @@ gcloud config set project $env:GCP_PROJECT_ID
 gcloud config set run/region asia-southeast1
 ```
 
+<<<<<<< HEAD
 ---
 
 ### 3. ตรวจสอบและผูกบัญชีการเรียกเก็บเงิน (Billing Account)
+=======
+> [!TIP]
+> **ทางเลือกผ่านหน้าเว็บ (GCP Web Console) กรณีคำสั่ง CLI ติดสิทธิ์องค์กร:**  
+> หากคำสั่ง `gcloud projects create` แจ้งข้อผิดพลาดเรื่องสิทธิ์ สามารถสร้าง Project ผ่านเบราว์เซอร์ได้ที่ [https://console.cloud.google.com/](https://console.cloud.google.com/) โดยคลิกที่แถบเลือกโปรเจกต์ด้านบนซ้าย -> **New Project** -> กรอกชื่อและกด **Edit** เพื่อตั้ง Project ID เป็น `ku-devops-<รหัสนิสิต>` จากนั้นกลับมารันเพียงคำสั่ง `gcloud config set project $env:GCP_PROJECT_ID` ใน PowerShell
+
+---
+
+### 3. ตรวจสอบและผูกบัญชีการเรียกเก็บเงิน (Billing Account) และตั้งค่า Budget Alert
+>>>>>>> upstream/main
 ก่อนที่ Google Cloud จะอนุญาตให้สร้างทรัพยากรคอมพิวติ้งได้ โปรเจกต์จำเป็นต้องผูกกับ Billing Account ที่มีเครดิต (เช่น สิทธิ์ทดลองใช้ฟรี Google Cloud Free Trial หรือ Education Credits ที่ได้รับในวิชา):
 
 1. **สืบค้นรหัส Billing Account ที่ตนเองมีสิทธิ์เข้าถึง:**
@@ -87,6 +106,17 @@ gcloud config set run/region asia-southeast1
    gcloud billing projects link $env:GCP_PROJECT_ID --billing-account $env:BILLING_ID
    ```
    * ตรวจสอบว่าระบบขึ้นข้อความยืนยันการผูกบัญชีสำเร็จ
+<<<<<<< HEAD
+=======
+   * *(ทางเลือกผ่าน GCP Web Console: ไปที่เมนูซ้ายมือ **Billing** -> เลือก **Link a billing account** -> เลือกบัญชีเครดิตของตนเองแล้วกด **Set Account**)*
+
+3. **ตั้งค่าการแจ้งเตือนงบประมาณ (Budget Alert) บน GCP Web Console (แนะนำอย่างยิ่ง):**
+   เพื่อป้องกันค่าใช้จ่ายเกินความจำเป็นขณะฝึกปฏิบัติการ ให้นิสิตเปิด [https://console.cloud.google.com/billing](https://console.cloud.google.com/billing) แล้วทำตามขั้นตอน:
+   1. เลือกเมนู **Budgets & alerts** -> กด **Create budget**
+   2. ตั้งชื่อ เช่น `ku-devops-lab-budget` และเลือก Scope เฉพาะ Project `ku-devops-<รหัสนิสิต>`
+   3. กำหนดยอดเงินเป้าหมายขนาดเล็ก (เช่น `5 USD` หรือ `100 THB`)
+   4. ตั้งเกณฑ์การแจ้งเตือน (Thresholds) ที่ `50%`, `90%`, และ `100%` ให้ส่งอีเมลแจ้งเตือนมายังบัญชีของนิสิต แล้วกด **Finish**
+>>>>>>> upstream/main
 
 ---
 

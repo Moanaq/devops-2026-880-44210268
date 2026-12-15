@@ -18,14 +18,43 @@
 
 ## กิจกรรมการเรียนรู้ (จับคู่ 2 คน: นิสิต A และ นิสิต B)
 
+<<<<<<< HEAD
 ### ขั้นตอนที่ 1: การแตก Feature Branch บน Windows Terminal
 1. นิสิต A สร้าง Repository บน GitHub แล้วไปที่ **Settings -> Collaborators** เพิ่มนิสิต B เข้ามาร่วมโปรเจกต์
 2. ทั้งสองคนเปิด Windows Terminal (PowerShell) แล้ว Clone โปรเจกต์ลงเครื่อง:
+=======
+### ขั้นตอนที่ 1: เตรียมโค้ดตั้งต้นบน `main` และการแตก Feature Branch บน Windows Terminal
+1. นิสิต A สร้าง Repository ใหม่บน GitHub ชื่อ `devops-collab-lab` (สามารถติ๊ก **Add a README file** เพื่อให้มีกิ่ง `main` เริ่มต้นทันที) แล้วไปที่ **Settings -> Collaborators** เพื่อเพิ่มนิสิต B เข้ามาร่วมโปรเจกต์
+2. **นิสิต A สร้างไฟล์ตั้งต้น `app.py` บนกิ่ง `main` ก่อน (สำคัญมากสำหรับขั้นตอนจำลอง Conflict):**
+   * นิสิต A Clone โปรเจกต์ลงเครื่อง แล้วสร้างไฟล์ `app.py` ด้วยโค้ดตัวอย่างต่อไปนี้:
+     ```python
+     # app.py - Starter template for Lab 03
+     APP_NAME = "DevOps Collaboration Lab"
+     VERSION = "1.0.0"
+
+     def get_welcome_message():
+         return "Welcome to our team project!"
+
+     if __name__ == "__main__":
+         print(f"{APP_NAME} v{VERSION}: {get_welcome_message()}")
+     ```
+   * บันทึกและ Push ขึ้นกิ่ง `main`:
+     ```powershell
+     git add app.py
+     git commit -m "feat: add starter app.py template"
+     git push origin main
+     ```
+3. เมื่อนิสิต A Push โค้ดตั้งต้นเรียบร้อยแล้ว ทั้งสองคนเปิด Windows Terminal (PowerShell) เพื่อเตรียมโค้ดล่าสุด (นิสิต B ทำการ Clone ลงเครื่อง ส่วนนิสิต A พร้อมทำงานต่อได้ทันที):
+>>>>>>> upstream/main
    ```powershell
    git clone git@github.com:<OWNER>/devops-collab-lab.git
    cd devops-collab-lab
    ```
+<<<<<<< HEAD
 3. สลับสร้าง Feature Branch ประจำตัว:
+=======
+4. สลับสร้าง Feature Branch ประจำตัว:
+>>>>>>> upstream/main
    ```powershell
    # นิสิต A พัฒนาฟังก์ชันหน้า Profile
    git checkout -b feature/user-profile
@@ -34,6 +63,12 @@
    git checkout -b feature/auth-system
    ```
 
+<<<<<<< HEAD
+=======
+> [!TIP]
+> **จุดตรวจสอบ (Checkpoint):** ทุกครั้งก่อน Commit หรือ Merge ให้พิมพ์คำสั่ง `git branch` (กิ่งที่มีเครื่องหมาย `*` คือตำแหน่งปัจจุบัน) หรือสังเกตชื่อ Branch ที่แถบสถานะมุมล่างซ้ายของ VS Code เพื่อป้องกันการ Commit ผิดกิ่ง
+
+>>>>>>> upstream/main
 ---
 
 ### ขั้นตอนที่ 2: พัฒนาโค้ดและ Push ขึ้น GitHub
@@ -66,9 +101,15 @@
 ในชีวิตจริง เมื่อคนสองคนแก้ไขไฟล์เดียวกันในบรรทัดเดียวกัน Git จะไม่สามารถตัดสินใจเองได้ และเกิด Merge Conflict ขึ้น
 
 #### 1. จำลองการชนกันของโค้ด:
+<<<<<<< HEAD
 * ให้นิสิต A และ B เข้าไปแก้ไขไฟล์เดียวกัน (เช่น บรรทัดที่ 5 ใน `app.py`) ให้เป็นข้อความที่ต่างกัน
 * นิสิต A ทำการ Commit และ Merge เข้าสู่ `main` ก่อน
 * นิสิต B พยายามจะ Merge สาขาของตนเองตามเข้ามา จะพบการปฏิเสธ หรือมีข้อความเตือน:  
+=======
+* ให้นิสิต A และ B เข้าไปแก้ไขข้อความในบรรทัดที่ 6 ของไฟล์ `app.py` (บรรทัด `return "Welcome to our team project!"`) บน Feature Branch ของตนเองให้เป็นข้อความที่ต่างกัน (เช่น นิสิต A เปลี่ยนเป็น `"Welcome from Student A!"` และนิสิต B เปลี่ยนเป็น `"Hello from Student B!"`)
+* นิสิต A ทำการ Commit, Push และ Merge เข้าสู่ `main` ผ่าน Pull Request ก่อน
+* นิสิต B ทำการ Commit และ Push สาขาของตนเอง จากนั้นเปิด Pull Request จะพบคำเตือนว่าไม่สามารถ Merge อัตโนมัติได้ หรือเมื่อสั่ง Merge ในเครื่องจะพบข้อความเตือน:  
+>>>>>>> upstream/main
   `CONFLICT (content): Merge conflict in app.py`
 
 #### 2. วิธีการแก้ไข Merge Conflict:

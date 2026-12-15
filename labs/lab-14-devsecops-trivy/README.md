@@ -6,8 +6,19 @@
 ## วัตถุประสงค์
 1. เข้าใจแนวคิด **Shift-Left Security** เพื่อตรวจจับช่องโหว่ความปลอดภัยตั้งแต่ช่วงพัฒนาโค้ดบนเครื่อง Windows
 2. ติดตั้งและใช้งานเครื่องมือตรวจจับรหัสผ่านหรือ Secrets รั่วไหล (**Gitleaks**)
+<<<<<<< HEAD
 3. ตรวจสอบช่องโหว่ความปลอดภัยของ Container Image ด้วย **Trivy** ทั้งบนเครื่อง Local Windows และบน GitHub Actions Pipeline
 4. รู้วิธีแก้ไขและ Patch ช่องโหว่ระดับ HIGH และ CRITICAL ก่อนปล่อยซอฟต์แวร์สู่ Production
+=======
+3. ติดตั้งและใช้งาน **Trivy** บนเครื่อง Windows และบน GitHub Actions Pipeline พร้อมอ่านตารางรายงานช่องโหว่ได้อย่างถูกต้อง
+4. สามารถสร้าง Security Gate และดำเนินการอัปเกรดแก้ไขช่องโหว่ระดับร้ายแรงก่อนปล่อยซอฟต์แวร์สู่ Production
+
+---
+
+## พื้นฐานที่ควรรู้ก่อนเริ่มปฏิบัติการ
+* **เหตุใด Container Image ที่มีโค้ดเพียงไม่กี่บรรทัดจึงอาจพบช่องโหว่:** เพราะ Docker Image ประกอบด้วย 2 ชั้นหลัก คือ ชั้นระบบปฏิบัติการพื้นฐาน (OS Packages เช่น Debian/Alpine จากบรรทัด `FROM`) และชั้นไลบรารีของภาษาโปรแกรม (Libraries จาก `requirements.txt`) เครื่องมือ Trivy จะตรวจสอบทั้งสองชั้นเทียบกับฐานข้อมูล **CVE** (รหัสอ้างอิงช่องโหว่สากล) และจัดระดับความรุนแรงตามคะแนน **CVSS**
+* **เหตุใด Gitleaks จึงต้องใช้ `fetch-depth: 0`:** ประวัติ Git เปรียบเสมือนกล้องวงจรปิด หากเราเผลอ Commit รหัสผ่านลงไปในอดีตแล้วมาลบทิ้งในภายหลัง รหัสผ่านนั้นยังคงอยู่ในประวัติ Git การตั้งค่า `fetch-depth: 0` ช่วยให้ Gitleaks ตรวจสอบย้อนหลังได้ครบทุก Commit
+>>>>>>> upstream/main
 
 ---
 
@@ -19,6 +30,7 @@
 
 ## ขั้นตอนการปฏิบัติการ
 
+<<<<<<< HEAD
 ### 1. ทดสอบเครื่องมือความปลอดภัยบน Windows Local ก่อนส่งโค้ด
 
 #### วิธีที่ 1.1: ตรวจสอบความลับรั่วไหลด้วย Gitleaks บน Windows
@@ -34,10 +46,36 @@ winget install Gitleaks.Gitleaks
 
 #### วิธีที่ 1.2: ตรวจจับช่องโหว่ Container Image ด้วย Trivy ผ่าน Docker Desktop
 นิสิตสามารถรัน Trivy ผ่านคอนเทนเนอร์บน Docker Desktop ได้ทันทีโดยไม่ต้องติดตั้งโปรแกรมเพิ่ม:
+=======
+### 1. ติดตั้งและทดสอบเครื่องมือความปลอดภัยบน Windows Local
+
+#### ขั้นตอนที่ 1.1: ตรวจสอบความลับรั่วไหลด้วย Gitleaks บน Windows
+ติดตั้ง Gitleaks บน Windows ผ่าน `winget` ใน PowerShell:
+```powershell
+winget install Gitleaks.Gitleaks
+```
+*(หากติดตั้งแล้วเรียกคำสั่งไม่พบ ให้ปิดและเปิดหน้าต่าง PowerShell ใหม่ 1 ครั้งเพื่อให้ระบบโหลด PATH ล่าสุด)*
+
+ทดสอบสแกนโค้ดในโปรเจกต์ปัจจุบัน:
+```powershell
+gitleaks detect --source . --verbose
+```
+* หากไม่มี Secret หลุดในโค้ดและประวัติ Git ระบบจะแสดงข้อความ `no leaks found`
+
+#### ขั้นตอนที่ 1.2: ติดตั้งและสแกน Container Image ด้วย Trivy บน Windows
+ติดตั้ง Trivy โดยตรงบน Windows ผ่าน `winget` (ไม่ต้องตั้งค่า Docker Socket Mount):
+```powershell
+winget install AquaSecurity.Trivy
+```
+*(ปิดและเปิด PowerShell ใหม่ 1 ครั้งหลังติดตั้งเสร็จ)*
+
+จากนั้นทำการ Build Docker Image และสั่งให้ Trivy สแกนตรวจสอบ:
+>>>>>>> upstream/main
 ```powershell
 # 1. Build image ในเครื่อง Windows
 docker build -t my-app-scan:latest .
 
+<<<<<<< HEAD
 # 2. รัน Trivy ตรวจสอบ Image ผ่าน Docker Socket
 docker run --rm -v //var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image my-app-scan:latest
 ```
@@ -48,6 +86,39 @@ docker run --rm -v //var/run/docker.sock:/var/run/docker.sock aquasec/trivy:late
 
 ### 2. ผนวก Security Scanning เข้าสู่ GitHub Actions Pipeline
 สร้างไฟล์ `.github/workflows/security.yml` ใน VS Code:
+=======
+# 2. รัน Trivy ตรวจสอบช่องโหว่ทั้งระดับ OS และ Library
+trivy image my-app-scan:latest
+```
+
+---
+
+### 2. คู่มือการอ่านตารางผลลัพธ์ของ Trivy
+เมื่อ Trivy สแกนเสร็จสิ้น จะแสดงผลเป็นตารางดังตัวอย่างด้านล่าง:
+
+```text
++-----------+------------------+----------+-------------------+---------------+
+|  LIBRARY  |  VULNERABILITY   | SEVERITY | INSTALLED VERSION | FIXED VERSION |
++-----------+------------------+----------+-------------------+---------------+
+| urllib3   | CVE-2023-45803   | MEDIUM   | 1.26.15           | 1.26.18       |
+| openssl   | CVE-2024-xxxx    | HIGH     | 3.0.11-1~deb12u2  | 3.0.13-1~deb12|
++-----------+------------------+----------+-------------------+---------------+
+```
+
+วิธีอ่านและวิเคราะห์เพื่อแก้ไข:
+1. **`LIBRARY`:** ชื่อแพ็กเกจที่มีปัญหา (หากหัวตารางระบุว่าเป็น `debian` หรือ `alpine` แสดงว่าเป็น OS Package จาก Base Image แต่หากระบุว่าเป็น `python-pkg` แสดงว่าเป็น Library จาก `requirements.txt`)
+2. **`VULNERABILITY`:** รหัสอ้างอิงช่องโหว่สากล (CVE) ที่สามารถนำไปค้นหารายละเอียดเพิ่มเติมได้
+3. **`SEVERITY`:** ระดับความรุนแรงตามคะแนน CVSS (`CRITICAL` ร้ายแรงที่สุด, `HIGH`, `MEDIUM`, `LOW`)
+4. **`INSTALLED VERSION`:** เวอร์ชันที่ติดตั้งอยู่ใน Image ของเรา ณ ปัจจุบัน
+5. **`FIXED VERSION`:** เวอร์ชันใหม่ที่มีการอุดช่องโหว่แล้ว ซึ่งเป็นเวอร์ชันเป้าหมายที่เราต้องอัปเดตไปใช้งาน (หากช่องนี้ว่างเปล่า แปลว่าผู้พัฒนายังไม่มีแพตช์แก้ไข)
+
+---
+
+### 3. ผนวก Security Scanning เข้าสู่ GitHub Actions Pipeline (เริ่มจากโหมดรายงานผลก่อนสร้าง Gate)
+
+สร้างไฟล์ `.github/workflows/security.yml` ใน VS Code โดยในรอบแรกให้กำหนด `exit-code: '0'` เพื่อดูรายงานผลลัพธ์ก่อนโดยยังไม่บล็อก Pipeline:
+
+>>>>>>> upstream/main
 ```yaml
 name: DevSecOps Automated Security Scan
 
@@ -88,7 +159,11 @@ jobs:
         with:
           image-ref: 'app-to-scan:latest'
           format: 'table'
+<<<<<<< HEAD
           exit-code: '1' # บล็อก Pipeline ล้มเหลวทันทีหากพบช่องโหว่ระดับร้ายแรง
+=======
+          exit-code: '0' # รอบแรกตั้งเป็น '0' เพื่ออ่านรายงานช่องโหว่ก่อน จากนั้นจึงเปลี่ยนเป็น '1' เพื่อเปิดใช้งาน Security Gate
+>>>>>>> upstream/main
           ignore-unfixed: true
           vuln-type: 'os,library'
           severity: 'CRITICAL,HIGH'
@@ -96,6 +171,7 @@ jobs:
 
 ---
 
+<<<<<<< HEAD
 ### 3. Push ขึ้น GitHub และทดสอบการแก้ไขช่องโหว่
 เปิด PowerShell แล้วรัน:
 ```powershell
@@ -111,9 +187,33 @@ git push origin main
      1. อัปเกรด Base Image ใน `Dockerfile` (เช่น จาก `python:3.9` หรือ `python:3.10` เป็นเวอร์ชันล่าสุด `python:3.11-slim`)
      2. อัปเดต Library เวอร์ชันที่มีช่องโหว่ใน `requirements.txt` ให้เป็นเวอร์ชันใหม่ที่มีการ Patch แล้ว
 3. Commit และ Push ขึ้นไปใหม่ จนกระทั่ง Pipeline ทั้งหมดผ่านเป็นสีเขียว (Green Build) อย่างปลอดภัย
+=======
+### 4. Push ขึ้น GitHub, เปิดใช้งาน Security Gate และทดสอบแก้ไขช่องโหว่
+
+1. **รอบที่ 1 (โหมดรายงานผล `exit-code: '0'`):**
+   ```powershell
+   git add .github/workflows/security.yml
+   git commit -m "ci: add devsecops gitleaks and trivy scanning in report mode"
+   git push origin main
+   ```
+   * เปิดแท็บ **Actions** บน GitHub แล้วตรวจสอบตารางรายงานจาก Trivy ว่ามีช่องโหว่ระดับ `CRITICAL` หรือ `HIGH` ที่อยู่ในสถานะมี `Fixed Version` หรือไม่
+
+2. **รอบที่ 2 (เปิดใช้งาน Security Gate ด้วย `exit-code: '1'`):**
+   * แก้ไขไฟล์ `.github/workflows/security.yml` เปลี่ยน `exit-code: '0'` เป็น `exit-code: '1'` เพื่อให้ Pipeline บล็อกการส่งมอบทันทีหากพบช่องโหว่ร้ายแรง จากนั้น Commit และ Push ขึ้น GitHub
+   * **หาก Pipeline แสดงผลล้มเหลว (สีแดง) เนื่องจากพบช่องโหว่:**
+     1. ตรวจสอบจากรายงาน Trivy ว่าช่องโหว่มาจาก OS Package หรือ Python Library
+     2. **กรณีมาจาก OS Package:** อัปเกรด Base Image ใน `Dockerfile` เป็นเวอร์ชันล่าสุด เช่น `python:3.11-slim` หรือ `python:3.12-slim` (หรือเพิ่มคำสั่งอัปเดตแพ็กเกจความปลอดภัยใน Dockerfile)
+     3. **กรณีมาจาก Python Library:** อัปเดตเวอร์ชันใน `requirements.txt` ให้ตรงกับหรือสูงกว่าค่า `Fixed Version` ที่ Trivy แนะนำ
+   * Commit และ Push การแก้ไขขึ้นไปใหม่ จนกระทั่ง Pipeline ทั้งหมดผ่านเป็นสีเขียว (Green Build)
+>>>>>>> upstream/main
 
 ---
 
 ## งานที่ต้องส่ง (Submission)
+<<<<<<< HEAD
 1. ส่งภาพหน้าจอรายงานผลลัพธ์ของ Trivy Scan จากหน้า GitHub Actions Console
 2. เขียนสรุปสั้นๆ (2-3 บรรทัด) ในแบบฟอร์มส่งงานว่า ในโปรเจกต์ของนิสิตพบกี่ช่องโหว่ (CVEs) และได้ทำการอัปเกรดแก้ไขอย่างไรจนผ่าน
+=======
+1. ส่งภาพหน้าจอรายงานผลลัพธ์ของ Trivy Scan จากหน้า GitHub Actions Console (แสดงผลที่ผ่านการตั้งค่า `exit-code: '1'` แล้ว)
+2. เขียนสรุปสั้นๆ (2-3 บรรทัด) ในแบบฟอร์มส่งงานว่า ในโปรเจกต์ของนิสิตพบกี่ช่องโหว่ (CVEs) ระดับใดบ้าง และได้ดำเนินการอัปเกรดแก้ไขอย่างไรจนผ่าน
+>>>>>>> upstream/main

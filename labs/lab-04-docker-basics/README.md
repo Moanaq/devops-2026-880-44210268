@@ -24,6 +24,14 @@
 > 1. ตรวจสอบว่าโปรแกรม **Docker Desktop** กำลังเปิดทำงานอยู่เสมอ (ไอคอนปลาวาฬที่มุมขวาล่างของ Taskbar ต้องเป็นสีเขียว `Engine running`)
 > 2. **ตรวจสอบ Line Endings ใน VS Code:** ดูแถบสถานะมุมล่างขวาของหน้าต่าง VS Code หากระบุว่า **CRLF** ให้คลิกแล้วเปลี่ยนเป็น **LF** เพื่อป้องกันปัญหาตัวอักษรแฝง `\r` ในคอนเทนเนอร์
 
+<<<<<<< HEAD
+=======
+### พื้นฐานที่ควรรู้ก่อนเริ่ม (10 นาที)
+* **`FastAPI` และ `uvicorn` คืออะไร:** ในแล็บนี้เราใช้ `FastAPI` (เฟรมเวิร์ก Python สำหรับสร้าง Web API ที่ตอบกลับข้อมูลเป็น JSON) รันคู่กับ `uvicorn` (ตัวเว็บเซิร์ฟเวอร์ที่คอยรับคำขอ HTTP คล้ายกับบทบาทของ Apache ในฝั่ง PHP)
+* **ทำไมต้องระบุ `--host 0.0.0.0`:** เพื่อให้เว็บเซิร์ฟเวอร์ภายใน Container เปิดรับการเชื่อมต่อที่ส่งเข้ามาจากเครื่อง Windows ภายนอกได้
+* **ทำความเข้าใจ Port Mapping (`-p 8000:8080`):** รูปแบบคือ `-p <พอร์ตเครื่องเรา>:<พอร์ตในContainer>` ตัวอย่างนี้หมายถึงการเปิดประตูพอร์ต `8000` บนเครื่อง Windows เพื่อส่งต่อไปยังพอร์ต `8080` ของโปรแกรมภายใน Container (ทำให้เราเรียกทดสอบผ่าน `http://localhost:8000/` ได้)
+
+>>>>>>> upstream/main
 ---
 
 ### 1. โครงสร้างไฟล์สำหรับ Lab นี้
@@ -127,13 +135,20 @@ docker images
 * สังเกตขนาดของ Image ควรอยู่ที่ไม่เกิน 150-180 MB
 
 #### 3. สั่งรัน Container:
+<<<<<<< HEAD
 แมปพอร์ต 8080 จาก Windows เข้าพอร์ต 8080 ภายในคอนเทนเนอร์ และสั่งให้ทำงานเบื้องหลัง (`-d`):
 ```powershell
 docker run -d -p 8080:8080 --name my-running-api my-first-api:v1
+=======
+แมปพอร์ต `8000` จากเครื่อง Windows (Host Port) เข้าไปยังพอร์ต `8080` ภายในคอนเทนเนอร์ (Container Port) และสั่งให้ทำงานเบื้องหลัง (`-d`):
+```powershell
+docker run -d -p 8000:8080 --name my-running-api my-first-api:v1
+>>>>>>> upstream/main
 ```
 
 #### 4. ทดสอบเรียกใช้งาน API บน Windows:
 > [!NOTE]
+<<<<<<< HEAD
 > บน Windows PowerShell คำสั่ง `curl` แบบย่ออาจเป็น alias ของ `Invoke-WebRequest` ใน PowerShell 5.1 ดังนั้นขอแนะนำ 3 วิธีนี้:
 
 ```powershell
@@ -145,6 +160,19 @@ Invoke-RestMethod http://localhost:8080/
 
 # วิธีที่ 3: เปิดผ่านเบราว์เซอร์ (Edge / Chrome)
 Start-Process http://localhost:8080/
+=======
+> บน Windows PowerShell คำสั่ง `curl` แบบย่ออาจเป็น alias ของ `Invoke-WebRequest` ใน PowerShell 5.1 ดังนั้นขอแนะนำ 3 วิธีนี้ (เรียกผ่านพอร์ต `8000` ที่เราแมปไว้บนเครื่อง Windows):
+
+```powershell
+# วิธีที่ 1: ใช้ curl.exe ของระบบ Windows (ได้ JSON สวยงาม)
+curl.exe http://localhost:8000/
+
+# วิธีที่ 2: ใช้คำสั่ง PowerShell ดั้งเดิม
+Invoke-RestMethod http://localhost:8000/
+
+# วิธีที่ 3: เปิดผ่านเบราว์เซอร์ (Edge / Chrome)
+Start-Process http://localhost:8000/
+>>>>>>> upstream/main
 ```
 * **ผลลัพธ์ที่ได้รับ:**
   ```json
@@ -180,7 +208,11 @@ docker rm my-running-api
 ## เคล็ดลับเพิ่มเติมสำหรับผู้ใช้ Windows: Live Code Reloading ด้วย Volume Mounting
 หากต้องการแก้ไขโค้ด `app.py` บน Windows แล้วให้ผลลัพธ์ในคอนเทนเนอร์เปลี่ยนทันทีโดยไม่ต้อง Build Image ใหม่ทุกครั้ง:
 ```powershell
+<<<<<<< HEAD
 docker run -d -p 8080:8080 -v ${PWD}:/app --name my-dev-api my-first-api:v1 uvicorn app:app --host 0.0.0.0 --port 8080 --reload
+=======
+docker run -d -p 8000:8080 -v ${PWD}:/app --name my-dev-api my-first-api:v1 uvicorn app:app --host 0.0.0.0 --port 8080 --reload
+>>>>>>> upstream/main
 ```
 *(ใน PowerShell ตัวแปร `${PWD}` จะแทนที่โฟลเดอร์ปัจจุบันบนเครื่อง Windows ให้โดยอัตโนมัติ)*
 
@@ -190,4 +222,8 @@ docker run -d -p 8080:8080 -v ${PWD}:/app --name my-dev-api my-first-api:v1 uvic
 1. ส่งไฟล์ `Dockerfile` ที่เขียนขึ้น
 2. ถ่ายภาพหน้าจอ Windows Terminal (PowerShell) แสดงผลลัพธ์ของคำสั่ง:
    * `docker ps` (แสดงคอนเทนเนอร์กำลังรัน)
+<<<<<<< HEAD
    * `curl.exe http://localhost:8080/` หรือ `Invoke-RestMethod http://localhost:8080/`
+=======
+   * `curl.exe http://localhost:8000/` หรือ `Invoke-RestMethod http://localhost:8000/`
+>>>>>>> upstream/main

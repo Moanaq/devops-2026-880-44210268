@@ -15,15 +15,55 @@
 
 ---
 
+<<<<<<< HEAD
+=======
+## พื้นฐานที่ควรรู้ก่อนเริ่ม (15 นาที)
+
+### 1. อุปมา Cloud Service Models เทียบกับการเดินทาง
+เพื่อให้เห็นความแตกต่างของบริการบน Public Cloud โดยไม่ต้องท่องจำศัพท์เทคนิค:
+* **IaaS (Google Compute Engine):** เปรียบเสมือน **การเช่ารถยนต์เปล่ามาขับเอง** — เราต้องดูแลทุกอย่างเอง ตั้งแต่เติมน้ำมัน เช็กระยะ ซ่อมบำรุง (Patch OS และตั้งค่า Web Server เอง) และต้องจ่ายค่าเช่ารายวันแม้ไม่ได้ขับ
+* **CaaS (Google Kubernetes Engine / GKE):** เปรียบเสมือน **การบริหารอู่รถโดยสารหลายสายเอง** — ควบคุมเส้นทางและตารางเดินรถได้อย่างอิสระ แต่มีความซับซ้อนในการดูแลระบบสูง
+* **Serverless Containers (Google Cloud Run):** เปรียบเสมือน **การเรียกรถแท็กซี่** — เมื่อมีผู้โดยสาร (Traffic) ระบบจึงส่งรถมารับและขยายจำนวนรถตามจำนวนคน (Auto-scaling) แต่เมื่อไม่มีผู้โดยสารเลยก็ไม่ต้องเสียค่าจอดรถ (Scale to Zero)
+
+### 2. แผนภาพลำดับชั้นของ Google Cloud Platform (GCP)
+```text
+  [ Google Account ] ──> [ Billing Account (กระเป๋าเงิน/เครดิต) ]
+                                  │
+                                  ▼
+                         [ GCP Project (กล่องแยกงานประจำตัว) ]
+                                  │
+                                  ▼
+                    [ Enable APIs (เปิดสวิตช์บริการที่ต้องใช้) ]
+                                  │
+              ┌───────────────────┴───────────────────┐
+              ▼                                       ▼
+   [ Google Artifact Registry ]            [ Google Cloud Run ]
+   (โกดังเก็บ Image เหมือน GHCR             (หน้าร้านออนไลน์ที่ดึง Image
+    ในสัปดาห์ที่ 7 แต่ตั้งอยู่บน GCP)         มารันและแจก HTTPS URL ฟรี)
+```
+
+### 3. อุปมา Cold Start และ Stateless Container
+* **Cold Start:** เปรียบเสมือน **ร้านกาแฟที่ปิดพักเครื่องชงตอนไม่มีลูกค้า** เมื่อลูกค้าคนแรกเดินเข้าร้านต้องรอวอร์มเครื่องชง 2-3 วินาที แต่เมื่อเครื่องร้อนแล้วลูกค้าคนถัดไปจะได้รับบริการทันที
+* **Stateless:** เปรียบเสมือน **พนักงานพาร์ทไทม์ที่เปลี่ยนกะได้ตลอดเวลา** จึงห้ามจดข้อมูลสำคัญ (เช่น ไฟล์รูปภาพที่ผู้ใช้อัปโหลด) ไว้ในสมุดส่วนตัว (โฟลเดอร์ภายใน Container) เพราะเมื่อเปลี่ยนกะข้อมูลจะหายไป ต้องบันทึกลงระบบจัดเก็บส่วนกลาง (Cloud Storage หรือ Cloud SQL) แทน
+
+---
+
+>>>>>>> upstream/main
 ## 2. Serverless Containers Paradigm (ทำไมต้อง Cloud Run?)
 
 ในการรัน Container บน Public Cloud (GCP) เรามี 3 ตัวเลือกหลัก:
 
 ```text
   [ Compute Engine (IaaS) ] ──> ต้องดูแล OS เอง, Patch เอง, สเกลช้า (นาที), จ่ายเงิน 24/7
+<<<<<<< HEAD
             ⬇
   [ Google Kubernetes Engine ] ──> ยืดหยุ่นสูงสุด, ควบคุมได้ทุกอย่าง, แต่ต้องบริหาร Cluster ซับซ้อน
             ⬇
+=======
+            ↓
+  [ Google Kubernetes Engine ] ──> ยืดหยุ่นสูงสุด, ควบคุมได้ทุกอย่าง, แต่ต้องบริหาร Cluster ซับซ้อน
+            ↓
+>>>>>>> upstream/main
   [ Google Cloud Run (Serverless) ]  จุดสมดุลของ DevOps ยุคใหม่!
      • ดูแลแค่ Container Image อย่างเดียว (No Infrastructure to manage)
      • สเกลอัตโนมัติจาก 0 ไปถึง 1,000 instances ได้ในเสี้ยววินาที
@@ -45,9 +85,15 @@
      • ไฟล์ใน Container เป็น In-memory filesystem
      • หากต้องการเก็บไฟล์ ให้บันทึกไปที่ Google Cloud Storage (GCS) หรือ Cloud SQL
 
+<<<<<<< HEAD
   3. Graceful Termination (การรองรับ SIGTERM):
      • เมื่อระบบจะปิด Container (เช่น ลดสเกล) Cloud Run จะส่งสัญญาณ SIGTERM ล่วงหน้า 10 วินาที
      • แอปพลิเคชันต้องดักรับสัญญาณ เพื่อปิด Connection Database หรือเคลียร์งานที่ค้างให้เรียบร้อย
+=======
+  3. Graceful Termination (การรองรับ SIGTERM) [ระดับแนวคิด / Conceptual / Optional]:
+     • เมื่อระบบจะปิด Container (เช่น ลดสเกล) ระบบปฏิบัติการของ Cloud Run จะส่งสัญญาณ SIGTERM ล่วงหน้า 10 วินาที
+     • แอปพลิเคชันระดับ Production ควรดักรับสัญญาณนี้เพื่อปิด Connection Database หรือเคลียร์งานที่ค้างให้เรียบร้อย (สำหรับระดับพื้นฐานใน Lab 08 ให้เข้าใจเพียงหลักการก่อน)
+>>>>>>> upstream/main
 ```
 
 ---
@@ -84,7 +130,11 @@ gcloud config set project <PROJECT_ID>
 
 # 2. สั่ง Deploy จาก Source Code โดยตรง (Cloud Build จะ Build เป็น Image ให้อัตโนมัติ)
 gcloud run deploy devops-sample-api \
+<<<<<<< HEAD
   --source=./sample-app \
+=======
+  --source=./sample-app/backend \
+>>>>>>> upstream/main
   --region=asia-southeast1 \
   --allow-unauthenticated \
   --port=8080 \
@@ -98,6 +148,10 @@ gcloud run deploy devops-sample-api \
 ---
 
 ## 6. Review Questions (คำถามทบทวนประจำสัปดาห์)
+<<<<<<< HEAD
 1. Concurrency ใน Cloud Run (เช่น default คือ 80 requests ต่อ instance) แตกต่างจากการทำงานของ AWS Lambda ที่มี Concurrency เป็น 1 อย่างไร?
+=======
+1. *(ระดับแนวคิด / Conceptual)* Concurrency ใน Cloud Run (เช่น default คือ 80 requests ต่อ instance) แตกต่างจากการทำงานของ AWS Lambda ที่มี Concurrency เป็น 1 อย่างไร?
+>>>>>>> upstream/main
 2. อาการ "Cold Start" บน Cloud Run คืออะไร มีสาเหตุมาจากอะไร และเราสามารถตั้งค่าเพื่อบรรเทาปัญหานี้ได้อย่างไร?
 3. ทำไมเราจึงไม่ควรเขียนไฟล์ที่ผู้ใช้อัปโหลด (เช่น ไฟล์รูปภาพโปรไฟล์) ลงในโฟลเดอร์ของ Container บน Cloud Run โดยตรง?

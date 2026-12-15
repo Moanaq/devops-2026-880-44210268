@@ -17,6 +17,27 @@
 
 ---
 
+<<<<<<< HEAD
+=======
+## พื้นฐานที่ควรรู้ก่อนเริ่มแล็บ
+
+### 1. เปรียบเทียบ `GITHUB_TOKEN` กับ Personal Access Token (PAT)
+| รายการ | `GITHUB_TOKEN` | Personal Access Token (PAT Classic) |
+| :--- | :--- | :--- |
+| **ใช้ที่ไหน** | ภายในไฟล์ Workflow บน GitHub Actions | บนเครื่อง Windows PowerShell (`docker login`) |
+| **ต้องสร้างเองหรือไม่** | ไม่ต้อง (GitHub สร้างให้อัตโนมัติและหมดอายุหลังจบงาน) | ต้องสร้างเองจากหน้าการตั้งค่าบัญชี GitHub |
+| **สิทธิ์ที่จำเป็น** | `packages: write` (กำหนดในไฟล์ YAML) | `read:packages` (สำหรับ Pull Image ที่เป็น Private) |
+
+### 2. วิธีอ่านตัวแปร `${{ ... }}` ในไฟล์ `docker-publish.yml`
+* `${{ env.REGISTRY }}` คือค่า `ghcr.io` ที่ประกาศไว้ด้านบนของไฟล์
+* `${{ github.repository }}` คือชื่อ Repository ของนิสิตในรูปแบบ `<username>/<repo-name>`
+* `${{ github.actor }}` คือชื่อบัญชี GitHub ของผู้ที่สั่ง Push โค้ด
+* `${{ matrix.service }}` และ `${{ matrix.context }}` คือค่าของแต่ละบริการ (`backend` / `frontend`) ที่กำหนดใน `strategy.matrix.include`
+* `${{ steps.meta.outputs.tags }}` คือรายการ Image Tags ที่ขั้นตอน `id: meta` สร้างขึ้นอัตโนมัติ (ทั้งชื่อ Branch, SemVer และ Commit SHA) เพื่อส่งต่อให้ขั้นตอน Build & Push
+
+---
+
+>>>>>>> upstream/main
 ## ขั้นตอนการปฏิบัติการ
 
 ### 1. เขียนไฟล์ Workflow สำหรับ Publish หลาย Container `.github/workflows/docker-publish.yml`
@@ -147,9 +168,23 @@ networks:
 ```
 
 #### ขั้นตอนที่ 3.2: ล็อกอินเข้า GHCR (หาก Package เป็น Private)
+<<<<<<< HEAD
 ใน Windows PowerShell:
 ```powershell
 # ใช้ Personal Access Token (classic) ที่มีสิทธิ์ read:packages
+=======
+โดยค่าเริ่มต้น Package ใหม่บน GHCR มักมีสถานะเป็น **Private** หากต้องการ Pull ลงมาบนเครื่อง Windows ให้นิสิตสร้าง **Personal Access Token (Classic)** ตามขั้นตอนต่อไปนี้:
+1. คลิกที่รูปโปรไฟล์มุมขวาบนของ GitHub แล้วเลือก **Settings**
+2. เลื่อนลงด้านล่างสุดของแถบเมนูซ้ายมือ เลือก **Developer settings**
+3. เลือก **Personal access tokens -> Tokens (classic)**
+4. กดปุ่ม **Generate new token -> Generate new token (classic)**
+5. ตั้งชื่อ Note (เช่น `devops-lab07-ghcr`), กำหนดวันหมดอายุ (Expiration เช่น 30 days), และติ๊กเลือกสิทธิ์ **`read:packages`**
+6. กดปุ่ม **Generate token** แล้วคัดลอกรหัสที่ขึ้นต้นด้วย `ghp_...` เก็บไว้ชั่วคราว (หน้าเว็บจะแสดงเพียงครั้งเดียว)
+
+จากนั้นเปิด Windows PowerShell แล้วล็อกอินด้วยคำสั่ง:
+```powershell
+# ส่ง Token เข้าสู่คำสั่ง docker login ผ่าน Pipe (|) เพื่อความปลอดภัยไม่ให้ติดประวัติคำสั่ง
+>>>>>>> upstream/main
 $env:CR_PAT = "ghp_your_personal_access_token_here"
 $env:CR_PAT | docker login ghcr.io -u <YOUR_GITHUB_USERNAME> --password-stdin
 ```
