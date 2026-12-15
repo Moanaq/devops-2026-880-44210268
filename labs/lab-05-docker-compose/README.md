@@ -45,10 +45,25 @@ services:
       POSTGRES_USER: devops_user
       POSTGRES_PASSWORD: secretpassword
       POSTGRES_DB: devops_db
+<<<<<<< HEAD
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+=======
+    # หมายเหตุด้านความปลอดภัย: ในระบบ Production ไม่ควรเปิดพอร์ต 5432 ออกสู่เครื่องโฮสต์
+    # เพื่อให้ติดต่อได้เฉพาะบริการภายใน app-network เท่านั้น
+    # (หากต้องการเชื่อมจากโปรแกรมภายนอก เช่น DBeaver หรือ pgAdmin ในเครื่องตนเอง จึงค่อยเปิดบรรทัดด้านล่าง)
+    # ports:
+    #   - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U devops_user -d devops_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+>>>>>>> upstream/main
     networks:
       - app-network
 
@@ -59,7 +74,12 @@ services:
     container_name: devops-api
     restart: on-failure
     depends_on:
+<<<<<<< HEAD
       - database
+=======
+      database:
+        condition: service_healthy
+>>>>>>> upstream/main
     environment:
       DATABASE_HOST: database
       DATABASE_PORT: 5432
@@ -83,6 +103,13 @@ networks:
 ---
 
 ### 2. เขียนโค้ด API เชื่อมต่อกับฐานข้อมูล PostgreSQL
+<<<<<<< HEAD
+=======
+
+> [!NOTE]
+> **การส่งผ่านค่า Environment Variables:** ค่าที่นิสิตกำหนดในส่วน `environment:` ของ `docker-compose.yml` (เช่น `DATABASE_HOST: database`) จะถูกส่งเข้าไปใน Container ของ `api` และโค้ด `app.py` จะอ่านค่านั้นมาใช้งานผ่านคำสั่ง `os.getenv("DATABASE_HOST", "localhost")` โดยเหตุผลที่ใช้ชื่อ `database` แทน `localhost` เป็นเพราะภายใน Docker Network คอนเทนเนอร์เรียกหากันผ่านชื่อ Service (Internal DNS)
+
+>>>>>>> upstream/main
 สร้างไฟล์ `requirements.txt`:
 ```text
 fastapi>=0.110.0

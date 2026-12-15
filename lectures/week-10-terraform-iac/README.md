@@ -15,7 +15,34 @@
 
 ---
 
+<<<<<<< HEAD
 ## 2. ทำไมต้องใช้ Infrastructure as Code (IaC)?
+=======
+## 2. พื้นฐานที่ควรรู้ก่อนเริ่ม (10-15 นาที)
+
+### 2.1 อุปมาเปรียบเทียบ: ClickOps, Imperative, Declarative และ State File
+- **ClickOps (การคลิกสร้างบนเว็บคอนโซล):** เปรียบเสมือน **"การเดินสั่งช่างด้วยปากเปล่าทีละอย่างโดยไม่จดบันทึก"** หากต้องสร้างบ้านหลังที่สองให้เหมือนกันทุกประการจะจำรายละเอียดไม่ได้และเกิดข้อผิดพลาดง่าย
+- **Imperative (คำสั่งเป็นขั้นตอน เช่น Bash/gcloud CLI):** เปรียบเสมือน **"สูตรอาหารที่ต้องบอกวิธีทำทีละขั้น"** หากมีบางอย่างทำค้างไว้แล้วต้องเขียนเงื่อนไขตรวจสอบเองทั้งหมด
+- **Declarative / Terraform (ระบุผลลัพธ์ปลายทาง):** เปรียบเสมือน **"พิมพ์เขียวบ้าน (Blueprint)"** ที่ระบุเพียงว่าต้องการ 2 ห้องนอน 1 ห้องน้ำ จากนั้นผู้รับเหมา (Terraform) จะไปสำรวจหน้างานจริงแล้วคำนวณเองว่าต้องสร้างเพิ่มหรือแก้ไขจุดใด
+- **Terraform State (`terraform.tfstate`):** เปรียบเสมือน **"สมุดบัญชีคุมทรัพย์สินของช่าง"** ที่จดบันทึกไว้ว่าเคยสร้างทรัพยากรใดบนคลาวด์บ้าง เพื่อให้รู้ว่าต้องแก้ไขหรือลบรายการใดในครั้งถัดไป
+
+### 2.2 ทำความรู้จักโครงสร้างคำสั่ง HCL และตัวแปรเบื้องต้น
+1. **โครงสร้างบล็อกทรัพยากร (Resource Block):**
+   ```hcl
+   resource "ประเภททรัพยากรของคลาวด์" "ชื่ออ้างอิงภายในโค้ด" {
+     attribute = "ค่าที่ต้องการกำหนด"
+   }
+   ```
+   สามารถนำผลลัพธ์ของทรัพยากรหนึ่งไปอ้างอิงในอีกบล็อกหนึ่งได้ เช่น `google_cloud_run_v2_service.api_service.uri`
+2. **การส่งค่าตัวแปรด้วย `TF_VAR_`:** Terraform จะอ่าน Environment Variable ที่ขึ้นต้นด้วย `TF_VAR_` ไปใส่ใน `variable` ที่ชื่อตรงกันโดยอัตโนมัติ (เช่น `TF_VAR_project_id` จะถูกส่งเข้า `var.project_id`)
+3. **ความต่างระหว่าง `gcloud auth login` กับ `gcloud auth application-default login` (ADC):**
+   - `gcloud auth login`: ใช้ยืนยันตัวตนสำหรับ **มนุษย์** เพื่อรันคำสั่ง `gcloud` ผ่านหน้าต่าง Terminal
+   - `gcloud auth application-default login`: ใช้สร้างสิทธิ์กลาง (Application Default Credentials) เพื่อให้ **โปรแกรมภายนอก** เช่น Terraform สามารถยืมสิทธิ์ไปเรียก Google Cloud API แทนนิสิตได้
+
+---
+
+## 3. ทำไมต้องใช้ Infrastructure as Code (IaC)?
+>>>>>>> upstream/main
 
 ในอดีต การสร้าง Server, Database, หรือ Firewall บน Cloud ทำผ่านการคลิกหน้าเว็บคอนโซล (ClickOps):
 
@@ -33,7 +60,11 @@
 
 ---
 
+<<<<<<< HEAD
 ## 3. Declarative vs Imperative Approach
+=======
+## 4. Declarative vs Imperative Approach
+>>>>>>> upstream/main
 
 ```text
 1. Imperative (สไตล์ Shell Script / gcloud CLI): "บอกวิธีทำทีละสเต็ป"
@@ -47,9 +78,15 @@
 
 ---
 
+<<<<<<< HEAD
 ## 4. หัวใจสำคัญ: The Terraform State File (`terraform.tfstate`)
 
 Terraform รู้ได้อย่างไรว่าอะไรถูกสร้างไปแล้ว? คำตอบคือ **State File**:
+=======
+## 5. หัวใจสำคัญ: The Terraform State File (`terraform.tfstate`)
+
+Terraform รู้ได้อย่างไรว่าอะไรถูกสร้างไปแล้ว? คำตอบคือ **State File** (เปรียบเสมือนสมุดบัญชีคุมทรัพย์สินของช่าง):
+>>>>>>> upstream/main
 
 ```text
   [ Code (.tf files) ]        [ State File (terraform.tfstate) ]        [ Actual Cloud Resources ]
@@ -57,12 +94,21 @@ Terraform รู้ได้อย่างไรว่าอะไรถูก�
 ```
 
 > [ข้อควรระวัง] **กฎเหล็กของ Terraform State:**
+<<<<<<< HEAD
 > 1. **ห้าม Commit `terraform.tfstate` เข้า Git เด็ดขาด!** เพราะใน State อาจมี Sensitive Data หรือ Password ที่สร้างขึ้นมา
 > 2. **ต้องเก็บไว้บน Remote Backend (เช่น GCS Bucket หรือ Terraform Cloud)** เพื่อให้ทีมทำงานร่วมกันได้ และมีระบบ **State Locking** ป้องกันไม่ให้คนสองคนสั่ง Apply พร้อมกันจน State พัง
 
 ---
 
 ## 5. ตัวอย่างโค้ด Terraform สำหรับสร้าง Google Cloud Run (`main.tf`)
+=======
+> 1. **ห้าม Commit `terraform.tfstate` เข้า Git เด็ดขาด** เพราะใน State อาจมี Sensitive Data หรือค่าคอนฟิกที่สร้างขึ้นมา
+> 2. **Remote Backend และ State Locking — ระดับแนวคิด (Conceptual / Optional):** ในการทำงานเป็นทีมจริงจะเก็บไฟล์ State ไว้บน Remote Backend (เช่น GCS Bucket หรือ Terraform Cloud) พร้อมเปิดระบบ **State Locking** เพื่อป้องกันไม่ให้สมาชิกสองคนสั่ง Apply พร้อมกันจนสมุดบัญชีเสียหาย (ในคาบปฏิบัติการสัปดาห์นี้ นิสิตจะฝึกใช้ Local State บนเครื่องตนเองก่อน)
+
+---
+
+## 6. ตัวอย่างโค้ด Terraform สำหรับสร้าง Google Cloud Run (`main.tf`)
+>>>>>>> upstream/main
 
 ```hcl
 terraform {
@@ -129,7 +175,11 @@ output "service_url" {
 
 ---
 
+<<<<<<< HEAD
 ## 6. วงจรคำสั่ง Terraform Workflow
+=======
+## 7. วงจรคำสั่ง Terraform Workflow
+>>>>>>> upstream/main
 
 ```text
   [ 1. terraform init ]   ──> ดาวน์โหลด Provider Plugins ที่จำเป็น (เช่น Google Cloud Provider)
@@ -146,7 +196,11 @@ output "service_url" {
 
 ---
 
+<<<<<<< HEAD
 ## 7. Review Questions (คำถามทบทวนประจำสัปดาห์)
+=======
+## 8. Review Questions (คำถามทบทวนประจำสัปดาห์)
+>>>>>>> upstream/main
 1. คำสั่ง `terraform plan` กับ `terraform apply` แตกต่างกันอย่างไร และทำไมในระดับองค์กรจึงต้องสั่ง `plan` ให้ทีม Review ก่อนสั่ง `apply` เสมอ?
 2. อาการ "Configuration Drift" คืออะไร และ Terraform สามารถตรวจจับปัญหานี้ได้อย่างไร?
 3. เพราะเหตุใดเราจึงต้องจัดเก็บ `terraform.tfstate` ไว้บน Remote Backend (เช่น GCS) พร้อมเปิดระบบ State Locking แทนที่จะเก็บไว้ในเครื่องของตนเอง?

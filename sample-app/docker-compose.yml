@@ -25,7 +25,12 @@ services:
     environment:
       - BACKEND_URL=http://backend:8080
     depends_on:
+<<<<<<< HEAD
       - backend
+=======
+      backend:
+        condition: service_healthy
+>>>>>>> upstream/main
     restart: unless-stopped
     networks:
       - devops-network

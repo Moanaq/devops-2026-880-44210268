@@ -50,8 +50,25 @@ git init
 ---
 
 ### 3. วงจรการเปลี่ยนแปลงไฟล์ (Working Directory -> Staging -> Commit)
+<<<<<<< HEAD
 ```powershell
 # 1. สร้างไฟล์ README.md (ทำผ่าน VS Code หรือสั่งผ่าน PowerShell ด้วย UTF-8)
+=======
+
+ก่อนเขียนข้อความ Commit ให้นิสิตใช้รูปแบบ **Conventional Commits เบื้องต้น** เพื่อให้ประวัติการแก้ไขอ่านเข้าใจง่าย:
+
+| คำนำหน้า (Prefix) | ความหมาย | ตัวอย่างข้อความ Commit |
+| :--- | :--- | :--- |
+| `feat:` | เพิ่มความสามารถหรือไฟล์ใหม่ในโปรเจกต์ | `feat: add initial README file` |
+| `fix:` | แก้ไขข้อผิดพลาดหรือบั๊ก | `fix: correct typo in project title` |
+| `chore:` | งานตั้งค่าทั่วไป ไม่ใช่โค้ดหลักของโปรแกรม | `chore: add .gitignore rules` |
+
+> [!TIP]
+> **วิธีสร้างไฟล์ที่แนะนำสำหรับผู้เริ่มต้น:** นิสิตสามารถสร้างและแก้ไขไฟล์ (`README.md`, `.gitignore`) ผ่านโปรแกรม **VS Code** ได้โดยตรง (คลิกขวาที่แถบ Explorer -> New File -> พิมพ์เนื้อหาแล้วกด `Ctrl + S`) หรือใช้คำสั่ง PowerShell ด้านล่างเป็นทางเลือก
+
+```powershell
+# 1. สร้างไฟล์ README.md (สร้างผ่าน VS Code โดยใส่ข้อความ "# My First DevOps Project" หรือสั่งผ่าน PowerShell)
+>>>>>>> upstream/main
 Set-Content -Path README.md -Value "# My First DevOps Project" -Encoding utf8
 
 # 2. ตรวจสอบสถานะของไฟล์ในเครื่อง
@@ -98,7 +115,15 @@ git log --oneline
 
 ### 5. เชื่อมต่อและ Push ขึ้น Remote GitHub Repository
 1. ไปที่เว็บไซต์ [GitHub](https://github.com) สร้าง New Repository ชื่อ `devops-lab02` (เลือกเป็น **Private** หรือ **Public** ตามที่กำหนด และ**ไม่ต้องติ๊ก**เลือก Add a README file)
+<<<<<<< HEAD
 2. เชื่อมต่อ Local บน Windows เข้ากับ Remote:
+=======
+2. ทำความเข้าใจความหมายของคำสั่งก่อนรัน:
+   * `origin`: คือ **"ชื่อเล่น (Alias)"** มาตรฐานที่ใช้แทน URL ของ Repository บน GitHub เพื่อไม่ต้องพิมพ์ลิงก์ยาวซ้ำๆ
+   * `git branch -M main`: เปลี่ยนชื่อกิ่งหลักปัจจุบันเป็น `main` อย่างบังคับ (`-M` = Move/Rename) ให้ตรงตามมาตรฐานสมัยใหม่
+   * `git push -u origin main`: ส่งประวัติ Commit จากเครื่องขึ้นไปยังกิ่ง `main` ของ `origin` โดยตัวเลือก `-u` (`--set-upstream`) ใช้ผูกความสัมพันธ์เริ่มต้นไว้ เพื่อให้ครั้งถัดไปนิสิตสามารถพิมพ์สั้นๆ แค่ `git push` ได้ทันที
+3. เชื่อมต่อ Local บน Windows เข้ากับ Remote:
+>>>>>>> upstream/main
    * **กรณีใช้ SSH Key (ที่ตั้งค่าจาก Lab 01):**
      ```powershell
      git remote add origin git@github.com:<YOUR_USERNAME>/devops-lab02.git
@@ -114,5 +139,26 @@ git log --oneline
 
 ---
 
+<<<<<<< HEAD
+=======
+### 6. การเตรียมคลังเอกสารรายวิชาและการผูก `upstream` (ทำครั้งเดียวเพื่อใช้งานตลอดภาคการศึกษา)
+เมื่อนิสิตเข้าใจการทำงานของ `git remote` แล้ว ให้ Clone คลังเอกสารรายวิชา (`distech-devops-course`) ที่นิสิตสร้างจาก Course Template ลงเครื่อง (วางไว้นอกโฟลเดอร์ `devops-lab02`) และผูก `upstream` เพื่อรับอัปเดตเอกสารจากอาจารย์ผู้สอน:
+```powershell
+# กลับออกไปยังโฟลเดอร์หลักก่อน
+cd ..
+
+# Clone Repository รายวิชาของนิสิตลงเครื่อง
+git clone git@github.com:<YOUR_USERNAME>/distech-devops-course.git
+cd distech-devops-course
+
+# ผูก upstream ไปยัง Repository ต้นฉบับของอาจารย์ผู้สอน (ตรวจสอบ URL จากหน้าหลักของวิชา)
+git remote add upstream <COURSE_UPSTREAM_REPO_URL>
+git remote -v
+```
+*(หากอาจารย์มีการอัปเดตเอกสารในภายหลัง นิสิตสามารถดึงข้อมูลล่าสุดได้ด้วยคำสั่ง `git fetch upstream` และ `git merge upstream/main`)*
+
+---
+
+>>>>>>> upstream/main
 ## งานที่ต้องส่ง (Submission)
 ส่งลิงก์ GitHub Repository `devops-lab02` ของนิสิต ซึ่งต้องมีประวัติการ Commit อย่างน้อย 3 ครั้งที่มี Commit Message ชัดเจนตามรูปแบบ Conventional Commits (เช่น `feat:`, `chore:`, `fix:`)

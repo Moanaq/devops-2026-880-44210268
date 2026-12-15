@@ -43,6 +43,7 @@ style: |
 ---
 
 ## Agenda วันนี้
+<<<<<<< HEAD
 1. Continuous Delivery vs Continuous Deployment
 2. Deployment Strategies (Rolling, Blue-Green, Canary)
 3. ปัญหาความปลอดภัยของ Long-lived Service Account Keys
@@ -50,11 +51,33 @@ style: |
 5. สร้าง End-to-End Pipeline: Merge โค้ด -> Deploy ขึ้น Cloud ทันที
 ---
 
+=======
+1. พื้นฐานที่ควรรู้ก่อนเริ่ม: แผนภาพขอบเขต 3 ฝั่ง และบทบาท IAM
+2. Continuous Delivery vs Continuous Deployment
+3. กลยุทธ์การปล่อยซอฟต์แวร์ (Rolling, Blue-Green, Canary) — ระดับแนวคิด (Conceptual / Optional)
+4. ปัญหาความปลอดภัยของ Long-lived Service Account Keys กับ Workload Identity Federation (WIF)
+5. สร้าง End-to-End Pipeline: Merge โค้ด -> Deploy ขึ้น Cloud ทันที
+---
+
+## พื้นฐานที่ควรรู้ก่อนเริ่ม: แผนภาพขอบเขต 3 ฝั่ง
+```text
+[เครื่องนิสิต (Windows)] ──git push──> [GitHub Runner (Ubuntu)] ──Deploy──> [Google Cloud (GCP)]
+  - แก้ไขโค้ดใน VS Code                  - รัน Test / Build Image             - Artifact Registry
+  - ทดสอบเรียก URL                      - ยืนยันตัวตนผ่าน WIF                - Cloud Run (เว็บจริง)
+```
+* **สิทธิ์ IAM 3 ตัวหลัก:**
+  - `roles/run.admin`: สิทธิ์สั่ง Deploy และจัดการบริการ Cloud Run
+  - `roles/artifactregistry.writer`: สิทธิ์ส่ง Docker Image ขึ้นคลังเก็บภาพ
+  - `roles/iam.serviceAccountUser`: สิทธิ์อนุญาตให้ระบบรันงานภายใต้ Service Account
+---
+
+>>>>>>> upstream/main
 ## Delivery vs Deployment ต่างกันอย่างไร?
 * **Continuous Delivery:**
   - โค้ดผ่านการทดสอบและถูกแพ็กเป็น Artifact พร้อมปล่อยสู่ Production ตลอดเวลา
   - **มีจุดตรวจด้วยมนุษย์ (Manual Gate / Approval):** ต้องมีคนกดปุ่ม Deploy
 * **Continuous Deployment:**
+<<<<<<< HEAD
   - **อัตโนมัติ 100%:** เมื่อ Developer ทำการ Merge โค้ดเข้า `main` และ CI ผ่าน ระบบจะ Deploy ขึ้น Production ทันทีโดยไม่ต้องมีคนกด!
 ---
 
@@ -66,6 +89,18 @@ style: |
 * **โซลูชันสมัยใหม่:** **Workload Identity Federation (WIF / OIDC)**
   - GitHub กับ Google Cloud ทำสัญญาแลกเปลี่ยน Token ชั่วคราว (สิทธิ์อยู่แค่ 1 ชั่วโมง)
   - ไม่มีการถือครองไฟล์กุญแจอีกต่อไป (Keyless Authentication)
+=======
+  - **อัตโนมัติ 100%:** เมื่อ Developer ทำการ Merge โค้ดเข้า `main` และ CI ผ่าน ระบบจะ Deploy ขึ้น Production ทันทีโดยไม่ต้องมีคนกด
+* **Deployment Strategies (ระดับแนวคิด - Conceptual / Optional):**
+  - **Rolling Update** (ทยอยเปลี่ยนทีละตัว), **Blue-Green** (สลับทั้งชุดทันที), **Canary** (ปล่อยให้ผู้ใช้ 5-10% ทดลองก่อน)
+---
+
+## อุปมาความปลอดภัย: กุญแจสำรอง vs บัตรผ่านชั่วคราว 1 ชั่วโมง
+* **Service Account:** เปรียบเสมือน **"บัตรผ่านของหุ่นยนต์ส่งของ (GitHub Actions)"**
+* **Long-lived JSON Key (วิธีเก่า):** เปรียบเสมือน **"กุญแจสำรองที่ไม่มีวันหมดอายุ"** หากไฟล์หลุด ผู้โจมตีสามารถยึด Cloud Project ได้ตลอดเวลา
+* **Workload Identity Federation (WIF / OIDC):** เปรียบเสมือน **"บัตรผ่านชั่วคราวจาก รปภ. (Google STS)"** ที่ตรวจสอบ Repo และ Branch ก่อนออก Token อายุเพียง 1 ชั่วโมง (Keyless Authentication)
+* *หมายเหตุ: ขั้นตอนการสร้าง WIF Pool บน GCP เป็นระดับแนวคิด (Conceptual / Optional) โดยใน Lab จะใช้สคริปต์สำเร็จรูปจากผู้สอน*
+>>>>>>> upstream/main
 ---
 
 ## แผนผัง End-to-End GitOps Pipeline

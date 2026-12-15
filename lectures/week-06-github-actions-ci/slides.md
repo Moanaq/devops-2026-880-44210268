@@ -43,6 +43,7 @@ style: |
 ---
 
 ## Agenda วันนี้
+<<<<<<< HEAD
 1. ความหมายและคุณค่าของ Continuous Integration (CI)
 2. กฎ 4 ข้อของ Martin Fowler สู่ CI ที่ประสบความสำเร็จ
 3. สถาปัตยกรรมของ GitHub Actions
@@ -55,6 +56,40 @@ style: |
 > *"การที่สมาชิกในทีมผสานโค้ดกลับเข้าสู่กิ่งหลัก (main) เป็นประจำอย่างน้อยวันละครั้ง โดยทุกการผสานจะถูกตรวจสอบด้วย Automated Build และ Automated Test แบบอัตโนมัติทันที"*
 
 * **เป้าหมาย:** ค้นหาจุดผิดพลาด (Bugs) ให้เร็วที่สุดตั้งแต่ตอนรวมโค้ด ไม่ใช่ตอนขึ้น Production แล้ว!
+=======
+1. พื้นฐานที่ควรรู้ก่อนเริ่ม: Automated Testing & Linting 101
+2. ความหมายและคุณค่าของ Continuous Integration (CI) และกฎ 4 ข้อของ Martin Fowler
+3. อุปมาและสถาปัตยกรรมของ GitHub Actions
+4. โครงสร้างไฟล์ Workflow (`.github/workflows/*.yml`)
+5. Parallel Jobs, Caching และ Matrix Strategy (Conceptual)
+6. Branch Protection Rules: ประตูตรวจคนเข้าเมืองของโค้ด
+---
+
+## พื้นฐานที่ควรรู้ก่อนเริ่ม: Testing & Linting 101
+* **Manual Testing (ทดสอบด้วยมือ):** คลิกทดสอบเองทุกรอบ ช้า และอาจหลงลืมจุดสำคัญ
+* **Linting (`flake8`, `php -l`):** เปรียบเสมือน **โปรแกรมตรวจตัวสะกดและไวยากรณ์** จับ Syntax Error และรูปแบบโค้ดโดยไม่ต้องรันระบบจริง
+* **Unit Testing (`pytest`):** เปรียบเสมือน **เครื่องตรวจข้อสอบอัตโนมัติ** ใช้ `assert` ตรวจผลลัพธ์ของฟังก์ชันและ API หากผิดเพียง 1 เคส ระบบจะรายงานล้มเหลวทันที
+---
+
+## Continuous Integration (CI) คืออะไร?
+> *"การที่สมาชิกในทีมผสานโค้ดกลับเข้าสู่กิ่งหลัก (main) เป็นประจำอย่างน้อยวันละครั้ง โดยทุกการผสานจะถูกตรวจสอบด้วย Automated Build และ Automated Test แบบอัตโนมัติทันที"*
+
+* **เป้าหมาย:** ค้นหาจุดผิดพลาด (Bugs) ให้เร็วที่สุดตั้งแต่ตอนรวมโค้ด ไม่ใช่ตอนขึ้น Production แล้ว
+
+### กฎ 4 ข้อของ Martin Fowler สู่ CI ที่ประสบความสำเร็จ
+1. เก็บซอร์สโค้ดทั้งหมดไว้ใน Repository กลางชุดเดียว (Single Source Repository)
+2. ทำให้กระบวนการ Build และ Test เป็นแบบอัตโนมัติทั้งหมด (Automate the Build & Self-Testing)
+3. สมาชิกทุกคนรวมโค้ดเข้ากิ่งหลักอย่างสม่ำเสมอทุกวัน (Commit to Mainline Daily)
+4. ทุกการ Commit ต้องถูก Build และทดสอบทันที พร้อมรักษาความเร็วของ Build ให้สั้นที่สุด
+---
+
+## อุปมา GitHub Actions: สายการผลิตในโรงงาน
+* **Workflow:** คู่มือสายการผลิต (`.github/workflows/ci.yml`)
+* **Event:** ปุ่มกดเริ่มสายพาน (`push`, `pull_request`)
+* **Runner:** คอมพิวเตอร์เช่าชั่วคราวที่ **ล้างเครื่องใหม่ทุกรอบ** (จึงต้องใช้ `actions/checkout@v4` ดึงโค้ดลงมาก่อนเสมอ)
+* **Job:** สถานีงาน (รันขนานกันได้ เช่น ตรวจ Backend พร้อมกับตรวจ Frontend)
+* **Step:** คำสั่งย่อยที่รันเรียงตามลำดับในแต่ละสถานี
+>>>>>>> upstream/main
 ---
 
 ## สถาปัตยกรรมของ GitHub Actions
@@ -97,6 +132,16 @@ jobs:
 ```
 ---
 
+<<<<<<< HEAD
+=======
+## Parallel Jobs, Caching และ Matrix (Conceptual / Optional)
+* **Parallel Jobs:** แยก `test-backend` และ `test-frontend` ออกจากกันเพื่อให้รันพร้อมกัน ลดเวลารอ
+* **Job Dependency (`needs:`):** สั่งให้ Job `build-verification` รอจนกว่าทั้ง 2 Job ทดสอบจะผ่านก่อนจึงค่อย Build Docker Image
+* **Dependency Caching (`cache: "pip"`):** เก็บแพ็กเกจที่ดาวน์โหลดแล้วไว้ใช้ซ้ำในรอบถัดไป
+* **Matrix Strategy:** สั่งรัน Job เดียวกันซ้ำหลายรูปแบบอัตโนมัติ (เช่น `service: [backend, frontend]` หรือหลายเวอร์ชันของ Python)
+---
+
+>>>>>>> upstream/main
 ## Branch Protection Rules: ห้าม Merge ถ้า CI ไม่ผ่าน
 * ป้องกันไม่ให้ใครก็ตาม (รวมถึงอาจารย์หรือหัวหน้าทีม) ลัดขั้นตอน
 * **เงื่อนไขสำคัญที่ต้องเปิด:**

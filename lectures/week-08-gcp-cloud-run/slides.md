@@ -51,6 +51,7 @@ style: |
 6. การควบคุมค่าใช้จ่ายและการตั้งค่า Budget Alert
 ---
 
+<<<<<<< HEAD
 ## Cloud Service Models
 * **IaaS (Infrastructure as a Service):** เช่น Google Compute Engine
   - ได้ VM เปล่ามา ต้องลง OS, Patch ความปลอดภัย, และตั้ง Web Server เอง
@@ -58,6 +59,35 @@ style: |
   - ดูแลคลัสเตอร์ มีความยืดหยุ่นสูงแต่ความซับซ้อนมาก
 * **Serverless Containers:** เช่น **Google Cloud Run**
   - โยน Docker Image ขึ้นไป Cloud จัดการ Infrastructure, Scaling, Load Balancing, และ HTTPS ให้ 100%!
+=======
+## Cloud Service Models (อุปมาเทียบกับการเดินทาง)
+* **IaaS (Google Compute Engine):** เหมือน **เช่ารถยนต์เปล่ามาขับเอง**
+  - ต้องดูแล OS, Patch ความปลอดภัย, ตั้ง Web Server เอง และจ่ายเงินตลอด 24 ชั่วโมง
+* **CaaS (Google Kubernetes Engine / GKE):** เหมือน **บริหารอู่รถโดยสารหลายสายเอง**
+  - ยืดหยุ่นและควบคุมได้สูง แต่มีความซับซ้อนในการดูแลคลัสเตอร์มาก
+* **Serverless Containers (Google Cloud Run):** เหมือน **เรียกรถแท็กซี่**
+  - โยน Docker Image ขึ้นไป Cloud จัดการ Scaling, Load Balancing และ HTTPS ให้ 100% ไม่มีผู้โดยสารไม่ต้องจ่ายค่าจอด
+---
+
+## แผนภาพลำดับชั้นของ Google Cloud Platform (GCP)
+```text
+Google Account -> Billing Account (กระเป๋าเงิน/เครดิต)
+                      │
+                      ▼
+             GCP Project (กล่องแยกงานประจำตัว)
+                      │
+                      ▼
+             Enable APIs (เปิดสวิตช์บริการ)
+               ├── Artifact Registry (โกดัง Image คล้าย GHCR ในสัปดาห์ที่ 7)
+               └── Cloud Run (รัน Container และสร้าง HTTPS URL อัตโนมัติ)
+```
+---
+
+## ทำความเข้าใจ Cold Start และ Stateless
+* **Cold Start:** เหมือน **ร้านกาแฟที่พักเครื่องชงตอนไม่มีลูกค้า** เมื่อคนแรกเข้ามาต้องรอวอร์มเครื่องชั่วครู่ (บรรเทาได้ด้วย `--min-instances=1`)
+* **Stateless:** เหมือน **พนักงานพาร์ทไทม์ที่สลับกะได้ตลอดเวลา** ห้ามเก็บไฟล์ถาวรไว้ใน Container ให้เก็บใน Cloud Storage (GCS) หรือ Cloud SQL แทน
+* **Graceful Shutdown (`SIGTERM`) *(Conceptual / Optional)*:** Cloud Run ส่งสัญญาณเตือนล่วงหน้า 10 วินาทีก่อนปิด Container เพื่อให้ระบบเคลียร์งานค้างอย่างปลอดภัย
+>>>>>>> upstream/main
 ---
 
 ## ทำไม Google Cloud Run ถึงเหมาะกับ DevOps?
@@ -77,5 +107,23 @@ gcloud config set project my-devops-project-123
 gcloud config set run/region asia-southeast1
 
 # 3. สั่ง Deploy อิมเมจขึ้น Cloud Run
+<<<<<<< HEAD
 gcloud run deploy my-api   --image asia-southeast1-docker.pkg.dev/my-project/my-repo/my-api:v1   --platform managed   --allow-unauthenticated   --port 8080
 ```
+=======
+gcloud run deploy my-api \
+  --image asia-southeast1-docker.pkg.dev/my-project/my-repo/my-api:v1 \
+  --platform managed \
+  --allow-unauthenticated \
+  --port 8080
+```
+---
+
+## การควบคุมค่าใช้จ่ายและการตั้งค่า Budget Alert
+* แม้ Cloud Run จะมี Free Tier และ Scale to Zero แต่นิสิตควรตั้ง **Budget Alert** ทันทีหลังสร้างโปรเจกต์
+* **ขั้นตอนบน GCP Web Console:**
+  1. ไปที่เมนู **Billing -> Budgets & alerts -> Create budget**
+  2. เลือก Project ประจำตัวของตนเอง (`ku-devops-<รหัสนิสิต>`)
+  3. กำหนดวงเงินเตือน (เช่น $5 หรือ 100 บาท) และตั้งเกณฑ์แจ้งเตือนอีเมลที่ 50%, 90%, 100%
+* **ข้อควรปฏิบัติ:** เมื่อเสร็จสิ้นการทดสอบแล็บ ให้ลบทรัพยากรที่ไม่จำเป็น (`gcloud run services delete`) ทุกครั้ง
+>>>>>>> upstream/main

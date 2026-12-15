@@ -43,11 +43,27 @@ style: |
 ---
 
 ## Agenda วันนี้
+<<<<<<< HEAD
 1. บทบาทของ Artifact Registry ในวงจรส่งมอบซอฟต์แวร์
 2. Docker Hub vs GitHub Container Registry (GHCR)
 3. การตั้งค่าสิทธิ์และการพิสูจน์ตัวตนด้วย `GITHUB_TOKEN`
 4. Semantic Versioning (SemVer) กับการติดแท็ก Container
 5. การเร่งความเร็ว Build ด้วย GitHub Actions Cache (Buildx)
+=======
+1. พื้นฐานที่ควรรู้ก่อนเริ่ม: อุปมาสมุดสูตร vs โกดัง และ `:latest` Anti-pattern
+2. บทบาทของ Artifact Registry และ Docker Hub vs GHCR
+3. การตั้งค่าสิทธิ์และการพิสูจน์ตัวตน: `GITHUB_TOKEN` vs PAT
+4. Semantic Versioning (SemVer) กับการติดแท็ก Container
+5. Multi-Platform Build (QEMU) และ GitHub Actions Cache (Conceptual / Optional)
+---
+
+## อุปมา: สมุดสูตรอาหาร vs โกดังอาหารสำเร็จรูป
+* **Git Repository (สมุดสูตรอาหารและวัตถุดิบ):** เก็บซอร์สโค้ดที่นักพัฒนาแก้ไขร่วมกัน
+* **Container Registry / GHCR (โกดังอาหารแช่แข็งพร้อมอุ่น):** เก็บ Docker Image ที่ผ่านการ Build และ Test แล้ว พร้อมให้เซิร์ฟเวอร์ดึงไปรันได้ทันที
+* **ทำไม `:latest` จึงเป็น Anti-pattern?**
+  - เปรียบเสมือน **การสั่งยาโดยไม่ระบุเลขรุ่น (Lot)**
+  - วันนี้รันได้ พรุ่งนี้อาจเปลี่ยนเป็นเวอร์ชันอื่น ทำให้ตรวจสอบย้อนกลับและ Rollback ไม่ได้
+>>>>>>> upstream/main
 ---
 
 ## วงจรของ Artifact ใน DevOps Pipeline
@@ -80,9 +96,28 @@ Push to Container Registry (GHCR / Google Artifact Registry)
 > ใน CI/CD เราจะติดแท็ก Image ทั้งแบบ **Commit SHA** (เพื่อย้อนรอยได้ 100%) และแบบ **SemVer** (สำหรับ Release)
 ---
 
+<<<<<<< HEAD
 ## การใช้ GitHub Container Registry (GHCR)
 ข้อดีของ GHCR:
 - ผูกกับ GitHub Repository ทันที
 - ไม่จำกัด Rate Limit เหมือน Docker Hub Free Tier
 - จัดการสิทธิ์ด้วย `GITHUB_TOKEN` ในตัว Workflow ได้เลยโดยไม่ต้องสร้าง Password แยก
 - URL ของ Image: `ghcr.io/<github-username>/<repo-name>:<tag>`
+=======
+## การใช้ GitHub Container Registry (GHCR) และเปรียบเทียบ Token
+ข้อดีของ GHCR:
+- ผูกกับ GitHub Repository ทันที และไม่จำกัด Rate Limit เหมือน Docker Hub Free Tier
+- URL ของ Image: `ghcr.io/<github-username>/<repo-name>:<tag>` (ตัวพิมพ์เล็กทั้งหมด)
+
+| `GITHUB_TOKEN` (สำหรับ GitHub Actions) | PAT Classic (สำหรับเครื่องนิสิต) |
+| :--- | :--- |
+| บัตรผ่านชั่วคราวที่ GitHub สร้างให้อัตโนมัติ | กุญแจส่วนตัวที่นิสิตต้องสร้างเอง |
+| หมดอายุทันทีเมื่อ Workflow ทำงานเสร็จ | ใช้สำหรับ `docker login ghcr.io` บน Windows |
+| กำหนดสิทธิ์ในไฟล์ YAML (`packages: write`) | ต้องเลือก Scope `read:packages` |
+---
+
+## Multi-Platform Build และ Build Cache (Conceptual / Optional)
+* **ปัญหาต่างสถาปัตยกรรม CPU:** เครื่อง Apple Silicon (`linux/arm64`) สร้าง Image ที่อาจรันบน Cloud Server (`linux/amd64`) ไม่ได้ (`exec format error`)
+* **แนวทางแก้ไข (ระดับแนวคิด):** ใช้ `docker/setup-qemu-action` ร่วมกับ `docker/setup-buildx-action` เพื่อ Build รองรับหลายแพลตฟอร์มพร้อมกัน
+* **Build Cache (`type=gha`):** เก็บ Layer ของ Docker Image ไว้บน GitHub Actions Cache เพื่อลดเวลา Build ในรอบถัดไป
+>>>>>>> upstream/main

@@ -17,6 +17,20 @@
 
 ---
 
+<<<<<<< HEAD
+=======
+## พื้นฐานที่ควรรู้ก่อนเริ่ม (10-15 นาที)
+1. **อุปมา "ร้านอาหารขนาดใหญ่":** `Deployment` คือใบสั่งงานที่คุมจำนวนพนักงาน (`Pod`) ให้ครบตามกำหนดเสมอ หากคนไหนหายไปจะสร้างทดแทนอัตโนมัติ ส่วน `Service` คือเคาน์เตอร์รับออเดอร์หน้าร้านที่มีเบอร์ติดต่อคงที่
+2. **แผนภาพเส้นทางพอร์ตแบบเส้นตรง:** ในแล็บนี้เราใช้ `Service` แบบ `ClusterIP` (สำหรับเชื่อมต่อภายในคลัสเตอร์) แล้วใช้คำสั่ง `kubectl port-forward` เชื่อมจากเครื่อง Windows เข้าไปตามลำดับนี้:
+   ```text
+   [เบราว์เซอร์ Windows] ──> [port-forward] ──> [Service: devops-app-service] ──> [Container ใน Pod]
+     http://localhost:8080      8080 -> 80               port: 80                    targetPort: 8080
+   ```
+3. **สิ่งที่ควรคาดหวังเมื่อเปิดหน้าเว็บ:** ในแล็บนี้ใช้คำสั่ง `python -m http.server 8080` เพื่อจำลองเว็บเซิร์ฟเวอร์อย่างง่าย ดังนั้นเมื่อเปิด `http://localhost:8080` หน้าเว็บจะแสดงรายการไฟล์ภายในคอนเทนเนอร์ (Directory Listing) ซึ่งเป็นผลลัพธ์ปกติที่ถูกต้อง
+
+---
+
+>>>>>>> upstream/main
 ## ขั้นตอนการปฏิบัติการ
 
 ### 1. เปิดใช้งาน Kubernetes บน Windows
@@ -92,14 +106,21 @@ kind: Service
 metadata:
   name: devops-app-service
 spec:
+<<<<<<< HEAD
   type: NodePort
+=======
+  type: ClusterIP
+>>>>>>> upstream/main
   selector:
     app: devops-app
   ports:
     - protocol: TCP
       port: 80
       targetPort: 8080
+<<<<<<< HEAD
       nodePort: 30080
+=======
+>>>>>>> upstream/main
 ```
 
 ---
@@ -151,8 +172,31 @@ kubectl get pods -w
 
 ---
 
+<<<<<<< HEAD
 ## งานที่ต้องส่ง (Submission)
 ถ่ายภาพหน้าจอ Windows Terminal (PowerShell) แสดงผลลัพธ์:
 1. `kubectl get pods` ที่แสดง Pods ทั้งหมด 4 ตัวมีสถานะ `Running`
 2. `kubectl get svc` ที่แสดง `devops-app-service`
+=======
+### 6. ทดสอบกลไกการซ่อมแซมตนเองอัตโนมัติ (Self-Healing)
+ทดลองลบ Pod ทิ้งไป 1 ตัวเพื่อพิสูจน์ว่า `Deployment` จะสร้าง Pod ใหม่ขึ้นมาทดแทนให้ครบ 4 ตัวตาม Desired State ทันที:
+```powershell
+# 1. ดูรายชื่อ Pods ทั้งหมด แล้วคัดลอกชื่อของ Pod ตัวแรกมา 1 ชื่อ
+kubectl get pods
+
+# 2. สั่งลบ Pod ตัวนั้น (แทนที่ <POD_NAME> ด้วยชื่อจริงที่ได้จากคำสั่งด้านบน)
+kubectl delete pod <POD_NAME>
+
+# 3. ตรวจสอบรายการ Pods อีกครั้งทันที
+kubectl get pods
+```
+* สังเกตว่าจะมี Pod ชื่อใหม่ที่มีอายุ (`AGE`) เพิ่งเริ่มต้นไม่กี่วินาทีถูกสร้างขึ้นมาแทนที่อัตโนมัติ ทำให้จำนวน Pods ยังคงเป็น 4 ตัวครบถ้วน
+
+---
+
+## งานที่ต้องส่ง (Submission)
+ถ่ายภาพหน้าจอ Windows Terminal (PowerShell) แสดงผลลัพธ์:
+1. `kubectl get pods` ที่แสดง Pods ทั้งหมด 4 ตัวมีสถานะ `Running` (รวมถึงหลังทดสอบลบ Pod เพื่อยืนยัน Self-Healing)
+2. `kubectl get svc` ที่แสดง `devops-app-service` (ประเภท `ClusterIP`)
+>>>>>>> upstream/main
 3. การเรียกทดสอบหน้าเว็บผ่าน `http://localhost:8080` บนเบราว์เซอร์หรือ PowerShell

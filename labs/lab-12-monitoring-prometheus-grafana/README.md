@@ -7,7 +7,20 @@
 1. เข้าใจหลักการของ Time-Series Metrics และกลไก Pull-based Scraping ของ Prometheus
 2. รันระบบมอนิเตอร์ระดับองค์กร (Prometheus + Grafana) ผ่าน Docker Compose บน Docker Desktop สำหรับ Windows
 3. เชื่อมต่อ Data Source และเขียน PromQL เพื่อดึงข้อมูล Metrics ของระบบ
+<<<<<<< HEAD
 4. สร้าง Dashboard และ Visualization บน Grafana เพื่อติดตาม Request Rate, Latency, และ Memory Usage
+=======
+4. สร้าง Dashboard และ Visualization บน Grafana เพื่อติดตามอัตราคำขอ (Request Rate) ของระบบผ่านคำสั่ง `rate(prometheus_http_requests_total[1m])`
+
+---
+
+## พื้นฐานที่ควรรู้ก่อนเริ่ม (10 นาที)
+1. **ทำไมในเบราว์เซอร์พิมพ์ `http://localhost:9090` แต่ใน Grafana ต้องพิมพ์ `http://prometheus:9090`?**
+   - เมื่อนิสิตเปิดเบราว์เซอร์บน **เครื่อง Windows** เครื่องจะมองเห็นพอร์ตที่เปิดออกมาเป็น `localhost:9090`
+   - แต่โปรแกรม **Grafana** รันอยู่ภายใน **Docker Container** บนเครือข่ายจำลองชื่อ `monitoring-network` หากกรอก `localhost:9090` ใน Grafana มันจะพยายามเรียกหาตัวมันเองและเชื่อมต่อไม่สำเร็จ จึงต้องใช้ชื่อ Service ภายใน Docker (`http://prometheus:9090`) แทน
+2. **ทำไมต้องครอบ `prometheus_http_requests_total` ด้วย `rate(...[1m])`?**
+   - ค่า `prometheus_http_requests_total` เป็นชนิด **Counter** (เปรียบเสมือนเลขไมล์รถที่เพิ่มขึ้นเรื่อยๆ) การใส่ `rate(...[1m])` คือการแปลงให้เป็น **อัตราความเร็วต่อวินาที** เฉลี่ยในช่วง 1 นาทีล่าสุด เพื่อให้เห็นแนวโน้มการใช้งานจริงบนกราฟ
+>>>>>>> upstream/main
 
 ---
 
@@ -39,10 +52,19 @@ scrape_configs:
     static_configs:
       - targets: ['localhost:9090']
 
+<<<<<<< HEAD
   - job_name: 'devops-api'
     metrics_path: '/metrics'
     static_configs:
       - targets: ['api:8080']
+=======
+  # ตัวอย่างการเพิ่ม Target สำหรับแอปพลิเคชันภายนอก (ปิดคอมเมนต์ไว้ก่อนเพราะในแล็บนี้ยังไม่ได้รัน container ชื่อ api)
+  # หากเปิดใช้งานโดยยังไม่มี container ชื่อ api หน้า Status -> Targets จะแสดงสถานะ DOWN (สีแดง)
+  # - job_name: 'devops-api'
+  #   metrics_path: '/metrics'
+  #   static_configs:
+  #     - targets: ['api:8080']
+>>>>>>> upstream/main
 ```
 
 #### ไฟล์ `docker-compose.monitoring.yml`:
@@ -117,7 +139,11 @@ docker compose -f docker-compose.monitoring.yml ps
 3. **เชื่อมต่อ Prometheus Data Source:**
    * ไปที่แถบเมนูซ้ายมือ เลือก **Connections -> Data sources**
    * คลิกปุ่ม **Add data source** -> เลือก **Prometheus**
+<<<<<<< HEAD
    * ในช่อง Prometheus server URL ให้ใส่ชื่อ Service ภายใน Docker Network:
+=======
+   * ในช่อง Prometheus server URL ให้ใส่ชื่อ Service ภายใน Docker Network (ห้ามใส่ `localhost:9090` เพราะ Grafana อยู่ใน Container คนละตัวกับเครื่อง Windows):
+>>>>>>> upstream/main
      ```text
      http://prometheus:9090
      ```

@@ -17,6 +17,22 @@
 
 ---
 
+<<<<<<< HEAD
+=======
+## พื้นฐานที่ควรรู้ก่อนเริ่ม (10-15 นาที)
+1. **แผนภาพขอบเขตการทำงาน 3 ฝั่ง:**
+   - **เครื่องนิสิต (Windows):** ใช้แก้ไขโค้ด สั่ง `git push` และเปิดเว็บทดสอบผลลัพธ์
+   - **GitHub Actions Runner (Ubuntu):** เครื่องเซิร์ฟเวอร์ชั่วคราวของ GitHub ที่ทำหน้าที่ Build และ Push Docker Image แทนเครื่องนิสิต
+   - **Google Cloud Platform (GCP):** ปลายทางที่เก็บ Docker Image (Artifact Registry) และรันเว็บแอปจริง (Cloud Run)
+2. **อุปมาเรื่องสิทธิ์ (Service Account และ WIF):** Service Account คือ **"บัตรผ่านของหุ่นยนต์ส่งของ (GitHub Actions)"** แทนที่จะแจกกุญแจสำรองที่ไม่มีวันหมดอายุ (JSON Key) เราใช้ WIF เพื่อขอ **"บัตรผ่านชั่วคราวอายุ 1 ชั่วโมง"** จากระบบรักษาความปลอดภัยของ Google Cloud
+3. **ความหมายของ IAM Roles 3 ตัวที่จะตั้งค่าในขั้นตอนที่ 1:**
+   - `roles/run.admin`: อนุญาตให้หุ่นยนต์สั่ง Deploy และอัปเดตบริการบน Cloud Run
+   - `roles/artifactregistry.writer`: อนุญาตให้หุ่นยนต์อัปโหลด Docker Image ขึ้นไปเก็บบน Artifact Registry
+   - `roles/iam.serviceAccountUser`: อนุญาตให้หุ่นยนต์สั่งรัน Cloud Run ภายใต้สิทธิ์ของ Service Account ที่กำหนด
+
+---
+
+>>>>>>> upstream/main
 ## ขั้นตอนการปฏิบัติการ
 
 ### 1. การตั้งค่าสิทธิ์บน GCP ผ่าน PowerShell
@@ -45,7 +61,11 @@ gcloud projects add-iam-policy-binding $env:GCP_PROJECT_ID `
   --role="roles/iam.serviceAccountUser"
 ```
 
+<<<<<<< HEAD
 *(หมายเหตุ: สำหรับค่า Workload Identity Federation Pool อาจารย์จะมีคำสั่งและสคริปต์กลางให้ในห้องบรรยาย)*
+=======
+*(หมายเหตุ: การตั้งค่า Workload Identity Federation Pool บน GCP จัดอยู่ใน **ระดับแนวคิด (Conceptual / Optional)** อาจารย์จะเตรียมคำสั่งและสคริปต์สำเร็จรูปให้ในห้องบรรยาย เพื่อให้นิสิตมุ่งเน้นความเข้าใจการทำงานของ CD Pipeline เป็นหลัก)*
+>>>>>>> upstream/main
 
 ---
 
@@ -108,6 +128,14 @@ jobs:
           region: asia-southeast1
 ```
 
+<<<<<<< HEAD
+=======
+*คำอธิบายตัวแปรสำคัญในไฟล์ Workflow:*
+- `${{ github.sha }}`: รหัส Commit ล่าสุดของ Git นำมาใช้เป็น Tag ของ Docker Image เพื่อให้แยกเวอร์ชันได้ชัดเจน
+- `$GITHUB_ENV`: กลไกของ GitHub Actions สำหรับส่งต่อค่าตัวแปร (เช่น `DEPLOY_IMAGE`) จาก Step หนึ่งไปยัง Step ถัดไป
+- `id-token: write`: สิทธิ์ให้ GitHub ออก OIDC Token ชั่วคราวเพื่อนำไปแลกสิทธิ์เข้าใช้งาน GCP ผ่าน WIF
+
+>>>>>>> upstream/main
 ---
 
 ### 4. ทดสอบ End-to-End Pipeline จากเครื่อง Windows
